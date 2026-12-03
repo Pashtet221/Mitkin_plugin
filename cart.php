@@ -172,7 +172,9 @@ add_filter('woocommerce_cart_item_class', static function ($class, $item, $key) 
         return $class;
     }
     $group = WC()->cart ? (mitkin_looks_cart_groups(WC()->cart)[$item['_mitkin_group']] ?? []) : [];
-    return $class . ' ml-cart-member' . (array_key_first($group) === $key ? ' ml-cart-first' : '');
+    return $class . ' ml-cart-member'
+        . (array_key_first($group) === $key ? ' ml-cart-first' : '')
+        . (array_key_last($group) === $key ? ' ml-cart-last' : '');
 }, 10, 3);
 
 add_filter('woocommerce_cart_item_name', static function ($name, $item, $key) {

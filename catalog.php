@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.3');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.2', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.4');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.4', true);
 });
 
 add_shortcode('mitkin_looks', static function ($attributes) {
@@ -205,7 +205,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     $dialog = wp_unique_id('mitkin-look-');
     ?>
     <article class="ml-card">
-        <div class="ml-cover"><?php echo get_the_post_thumbnail($look, 'large') ?: wc_placeholder_img('woocommerce_single'); ?></div>
+        <?php mitkin_looks_render_cover($look, $rows); ?>
         <div class="ml-card-body">
             <h3><?php echo esc_html($title); ?></h3>
             <p class="ml-caption"><?php echo esc_html(mitkin_looks_count(count($rows))); ?>
@@ -251,6 +251,40 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     </article>
     <?php
     return true;
+}
+
+function mitkin_looks_render_cover($look, array $rows) {
+    $image_ids = [get_post_thumbnail_id($look)];
+    foreach ($rows as [$product]) {
+        $image_ids[] = $product->get_image_id();
+        $image_ids = array_merge($image_ids, $product->get_gallery_image_ids());
+    }
+
+    $slides = [];
+    foreach (array_unique(array_filter($image_ids)) as $image_id) {
+        $image = wp_get_attachment_image($image_id, 'full', false, [
+            'sizes' => '(max-width: 490px) 100vw, (max-width: 900px) 50vw, 33vw',
+        ]);
+        if ($image) {
+            $slides[] = $image;
+        }
+    }
+    if (!$slides) {
+        $slides[] = wc_placeholder_img('woocommerce_single');
+    }
+    $count = count($slides);
+    ?>
+    <div class="ml-cover">
+        <?php foreach ($slides as $index => $image) : ?>
+            <div class="ml-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
+        <?php endforeach; ?>
+        <?php if ($count > 1) : ?>
+            <button type="button" class="ml-cover-nav ml-cover-prev" aria-label="Предыдущее фото" hidden>‹</button>
+            <button type="button" class="ml-cover-nav ml-cover-next" aria-label="Следующее фото" hidden>›</button>
+            <span class="ml-cover-count" role="status" hidden><?php echo esc_html('1 / ' . $count); ?></span>
+        <?php endif; ?>
+    </div>
+    <?php
 }
 
 function mitkin_looks_render_row($product, array $choices, $dialog, $size_chart_url) {

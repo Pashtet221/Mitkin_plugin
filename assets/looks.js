@@ -10,6 +10,23 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
     };
 
     section.querySelectorAll('.ml-card').forEach((card) => {
+        const slides = [...card.querySelectorAll('.ml-slide')];
+        if (slides.length > 1) {
+            const previous = card.querySelector('.ml-cover-prev');
+            const next = card.querySelector('.ml-cover-next');
+            const count = card.querySelector('.ml-cover-count');
+            let current = 0;
+            const move = (offset) => {
+                slides[current].hidden = true;
+                current = (current + offset + slides.length) % slides.length;
+                slides[current].hidden = false;
+                count.textContent = `${current + 1} / ${slides.length}`;
+            };
+            previous.addEventListener('click', () => move(-1));
+            next.addEventListener('click', () => move(1));
+            previous.hidden = next.hidden = count.hidden = false;
+        }
+
         const dialog = card.querySelector('dialog');
         const form = dialog.querySelector('form');
         const open = card.querySelector('.ml-open');
