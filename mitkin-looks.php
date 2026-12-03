@@ -22,6 +22,7 @@ add_action('plugins_loaded', static function () {
     }
     require __DIR__ . '/catalog.php';
     require __DIR__ . '/cart.php';
+    require __DIR__ . '/checkout.php';
 });
 
 const MITKIN_LOOKS_RATE = 0.07;

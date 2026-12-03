@@ -134,16 +134,18 @@ add_action('woocommerce_before_calculate_totals', static function ($cart) {
             $ordered += $groups[$item['_mitkin_group']];
         }
     }
-    $cart->set_cart_contents($ordered);
 
     foreach ($groups as $items) {
-        if (!mitkin_looks_group_complete($items)) {
-            continue;
-        }
-        foreach ($items as $item) {
-            mitkin_looks_discount_item($item['data']);
+        $complete = mitkin_looks_group_complete($items);
+        foreach ($items as $key => $item) {
+            unset($ordered[$key]['_mitkin_base_price']);
+            if ($complete) {
+                $ordered[$key]['_mitkin_base_price'] = $item['data']->get_price('edit');
+                mitkin_looks_discount_item($item['data']);
+            }
         }
     }
+    $cart->set_cart_contents($ordered);
 }, 1000);
 
 function mitkin_looks_discount_item($product, $reset = false) {
