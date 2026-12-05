@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.6');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.7');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.5', true);
 });
 
@@ -212,7 +212,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                 <?php mitkin_looks_render_cover($look, $rows); ?>
                 <ul class="ml-thumbs">
                     <?php foreach ($rows as [$product]) : ?>
-                        <li><?php echo $product->get_image('full', ['sizes' => '(max-width: 680px) 47vw, (max-width: 900px) 24vw, 16vw']); ?>
+                        <li><?php echo $product->get_image('full', ['sizes' => '(max-width: 680px) 44vw, (max-width: 900px) 22vw, 15vw']); ?>
                             <span class="ml-visually-hidden"><?php echo esc_html($product->get_name()); ?></span>
                         </li>
                     <?php endforeach; ?>
@@ -263,7 +263,7 @@ function mitkin_looks_render_cover($look, array $rows) {
     $slides = [];
     foreach (array_unique(array_filter($image_ids)) as $image_id) {
         $image = wp_get_attachment_image($image_id, 'full', false, [
-            'sizes' => '(max-width: 680px) 55vw, (max-width: 900px) 28vw, 18vw',
+            'sizes' => '(max-width: 680px) 56vw, (max-width: 900px) 28vw, 19vw',
         ]);
         if ($image) {
             $slides[] = $image;

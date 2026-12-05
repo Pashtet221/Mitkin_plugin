@@ -52,10 +52,10 @@
 .ml-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .ml-looks .ml-grid > .ml-card {
     min-width: 0;
-    border: 0;
+    border: 0 !important;
     border-radius: 0;
     background: transparent;
-    box-shadow: none;
+    box-shadow: none !important;
 }
 .ml-card-body { display: flex; flex-direction: column; height: 100%; }
 .ml-looks .ml-card h3 { font-size: clamp(24px, 3.2vw, 42px); overflow-wrap: anywhere; }
@@ -63,23 +63,19 @@
 .ml-card-body > .ml-caption { margin: 4px 0 16px; font-size: clamp(16px, 2vw, 22px); }
 .ml-looks .ml-card .ml-card-media {
     display: grid;
-    grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
-    grid-template-rows: auto auto;
-    align-items: stretch;
-    gap: 5px;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    gap: 6px;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    box-shadow: none;
 }
-.ml-looks .ml-card-media > .ml-cover { display: contents; }
-.ml-cover-image {
+.ml-looks .ml-card-media > .ml-cover {
+    display: block;
     position: relative;
-    grid-area: 1 / 1;
-    aspect-ratio: 4 / 7;
+    aspect-ratio: 2 / 3;
     min-height: 0;
     background: #eae3d8;
 }
+.ml-cover .ml-cover-image { position: absolute; inset: 0; }
 .ml-cover .ml-slide { position: absolute; inset: 0; }
 .ml-looks .ml-card .ml-cover .ml-slide > img {
     display: block;
@@ -87,12 +83,14 @@
     height: 100%;
     max-height: none;
     margin: 0;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center;
 }
 .ml-looks .ml-cover [hidden] { display: none !important; }
 .ml-cover-dots {
-    grid-area: 2 / 1;
+    position: absolute;
+    inset: auto 0 6px;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -109,13 +107,19 @@
     border-radius: 50%;
     padding: 0;
     background: transparent;
-    color: #303538;
+    color: #fff;
     cursor: pointer;
 }
-.ml-cover-dot::before { content: ''; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; }
+.ml-cover-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #242019, inset 0 0 0 1px #242019;
+}
 .ml-cover-dot[aria-current="true"]::before, .ml-cover-dot:hover::before { background: currentColor; }
 .ml-thumbs {
-    grid-area: 1 / 2;
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
     min-height: 0;
@@ -142,8 +146,7 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    object-fit: contain !important;
-    mix-blend-mode: multiply;
+    object-fit: cover !important;
 }
 .ml-card-price {
     display: flex;
