@@ -54,8 +54,12 @@
     min-width: 0;
     border: 0 !important;
     border-radius: 0;
-    background: transparent;
     box-shadow: none !important;
+}
+/* Page-specific theme styles may add a background to either card wrapper. */
+.ml-looks .ml-grid > .ml-card,
+.ml-looks .ml-grid > .ml-card > .ml-card-body {
+    background: transparent !important;
 }
 .ml-card-body { display: flex; flex-direction: column; height: 100%; }
 .ml-looks .ml-card h3 { font-size: clamp(24px, 3.2vw, 42px); overflow-wrap: anywhere; }
