@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.4');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.4', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.5');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.5', true);
 });
 
 add_shortcode('mitkin_looks', static function ($attributes) {
@@ -205,24 +205,24 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     $dialog = wp_unique_id('mitkin-look-');
     ?>
     <article class="ml-card">
-        <?php mitkin_looks_render_cover($look, $rows); ?>
         <div class="ml-card-body">
             <h3><?php echo esc_html($title); ?></h3>
-            <p class="ml-caption"><?php echo esc_html(mitkin_looks_count(count($rows))); ?>
-                <?php if ($complete) : ?><em>· выгода 7%</em><?php endif; ?>
-            </p>
-            <ul class="ml-thumbs">
-                <?php foreach ($rows as [$product]) : ?>
-                    <li><?php echo $product->get_image('woocommerce_thumbnail'); ?>
-                        <span class="ml-visually-hidden"><?php echo esc_html($product->get_name()); ?></span>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-            <div class="ml-card-price">
-                <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><span>−7%</span><?php endif; ?>
-                <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
+            <p class="ml-caption"><?php if ($complete) : ?><em>Выгода 7%</em><?php else : echo esc_html(mitkin_looks_count(count($rows))); endif; ?></p>
+            <div class="ml-card-media">
+                <?php mitkin_looks_render_cover($look, $rows); ?>
+                <ul class="ml-thumbs">
+                    <?php foreach ($rows as [$product]) : ?>
+                        <li><?php echo $product->get_image('woocommerce_thumbnail'); ?>
+                            <span class="ml-visually-hidden"><?php echo esc_html($product->get_name()); ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-            <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры и купить <span aria-hidden="true">›</span></button>
+            <div class="ml-card-price">
+                <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
+                <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
+            </div>
+            <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры <span aria-hidden="true">→</span></button>
         </div>
         <dialog class="ml-dialog" id="<?php echo esc_attr($dialog); ?>" aria-labelledby="<?php echo esc_attr($dialog . '-title'); ?>">
             <div class="ml-dialog-layout<?php echo $photo ? ' ml-has-photo' : ''; ?>">
@@ -263,7 +263,7 @@ function mitkin_looks_render_cover($look, array $rows) {
     $slides = [];
     foreach (array_unique(array_filter($image_ids)) as $image_id) {
         $image = wp_get_attachment_image($image_id, 'full', false, [
-            'sizes' => '(max-width: 490px) 100vw, (max-width: 900px) 50vw, 33vw',
+            'sizes' => '(max-width: 680px) 55vw, (max-width: 900px) 28vw, 18vw',
         ]);
         if ($image) {
             $slides[] = $image;
@@ -275,13 +275,19 @@ function mitkin_looks_render_cover($look, array $rows) {
     $count = count($slides);
     ?>
     <div class="ml-cover">
-        <?php foreach ($slides as $index => $image) : ?>
-            <div class="ml-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
-        <?php endforeach; ?>
+        <div class="ml-cover-image">
+            <?php foreach ($slides as $index => $image) : ?>
+                <div class="ml-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
+            <?php endforeach; ?>
+        </div>
         <?php if ($count > 1) : ?>
-            <button type="button" class="ml-cover-nav ml-cover-prev" aria-label="Предыдущее фото" hidden>‹</button>
-            <button type="button" class="ml-cover-nav ml-cover-next" aria-label="Следующее фото" hidden>›</button>
-            <span class="ml-cover-count" role="status" hidden><?php echo esc_html('1 / ' . $count); ?></span>
+            <div class="ml-cover-dots" role="group" aria-label="Фотографии образа" hidden>
+                <?php for ($index = 0; $index < $count; $index++) : ?>
+                    <button type="button" class="ml-cover-dot"
+                        aria-label="<?php echo esc_attr(sprintf('Фото %d из %d', $index + 1, $count)); ?>"
+                        <?php if ($index === 0) : ?>aria-current="true"<?php endif; ?>></button>
+                <?php endfor; ?>
+            </div>
         <?php endif; ?>
     </div>
     <?php

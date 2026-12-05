@@ -11,20 +11,21 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
 
     section.querySelectorAll('.ml-card').forEach((card) => {
         const slides = [...card.querySelectorAll('.ml-slide')];
-        if (slides.length > 1) {
-            const previous = card.querySelector('.ml-cover-prev');
-            const next = card.querySelector('.ml-cover-next');
-            const count = card.querySelector('.ml-cover-count');
+        const pagination = card.querySelector('.ml-cover-dots');
+        if (pagination) {
+            const dots = [...pagination.querySelectorAll('.ml-cover-dot')];
             let current = 0;
-            const move = (offset) => {
-                slides[current].hidden = true;
-                current = (current + offset + slides.length) % slides.length;
-                slides[current].hidden = false;
-                count.textContent = `${current + 1} / ${slides.length}`;
-            };
-            previous.addEventListener('click', () => move(-1));
-            next.addEventListener('click', () => move(1));
-            previous.hidden = next.hidden = count.hidden = false;
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    if (index === current) return;
+                    slides[current].hidden = true;
+                    dots[current].removeAttribute('aria-current');
+                    slides[index].hidden = false;
+                    dot.setAttribute('aria-current', 'true');
+                    current = index;
+                });
+            });
+            pagination.hidden = false;
         }
 
         const dialog = card.querySelector('dialog');
