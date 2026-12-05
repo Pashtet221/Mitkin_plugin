@@ -64,6 +64,9 @@
 .ml-looks .ml-card .ml-card-media {
     display: grid;
     grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    grid-template-rows: minmax(0, 1fr);
+    aspect-ratio: 1;
+    align-items: stretch;
     gap: 6px;
     padding: 0;
     border: 0;
@@ -71,8 +74,11 @@
 .ml-looks .ml-card-media > .ml-cover {
     display: block;
     position: relative;
-    aspect-ratio: 2 / 3;
+    /* The media grid owns the height, even when a theme styles the cover. */
+    aspect-ratio: auto !important;
+    height: auto !important;
     min-height: 0;
+    max-height: none !important;
     background: #eae3d8;
 }
 .ml-cover .ml-cover-image { position: absolute; inset: 0; }
