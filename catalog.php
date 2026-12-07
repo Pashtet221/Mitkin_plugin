@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.12');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.12', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.13');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.13', true);
 });
 
 add_shortcode('mitkin_looks', static function ($attributes) {

@@ -1,9 +1,34 @@
 document.querySelectorAll('.ml-looks').forEach((section) => {
     if (section.classList.contains('ml-looks-home')) {
         const desktop = window.matchMedia('(min-width: 901px)');
+        let alignedLabels = [];
+        const findExternalLabels = () => {
+            const gridTop = section.getBoundingClientRect().top;
+            const preceding = (selector, matches) => [...document.querySelectorAll(selector)].reverse().find((element) => {
+                if (!(section.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING)
+                    || !matches(element.textContent.trim())) return false;
+                const bounds = element.getBoundingClientRect();
+                return bounds.width > 0 && bounds.bottom <= gridTop && bounds.top >= gridTop - 350;
+            });
+            const title = preceding('h1, h2, h3, .elementor-heading-title', (text) => /^Готовые образы$/i.test(text));
+            if (!title) return [];
+
+            const caption = preceding('p, .elementor-heading-title', (text) => /^Скидка\s+7%\s+при покупке/i.test(text));
+            const link = preceding('a', (text) => /^Смотреть\s+(?:коллекцию|все образы)/i.test(text));
+            return [
+                [title, 'left'],
+                ...(caption ? [[caption, 'left']] : []),
+                ...(link ? [[link, 'right']] : []),
+            ];
+        };
         const alignToProducts = () => {
             section.style.removeProperty('--ml-home-offset');
             section.style.removeProperty('--ml-home-width');
+            alignedLabels.forEach((element) => {
+                element.classList.remove('ml-looks-home-label');
+                element.style.removeProperty('--ml-home-label-offset');
+            });
+            alignedLabels = [];
             if (!desktop.matches) return;
 
             const sectionBounds = section.getBoundingClientRect();
@@ -20,6 +45,16 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
 
             section.style.setProperty('--ml-home-offset', `${left - sectionBounds.left}px`);
             section.style.setProperty('--ml-home-width', `${width}px`);
+
+            if (!section.querySelector('.ml-intro')) {
+                const grid = section.querySelector('.ml-grid').getBoundingClientRect();
+                alignedLabels = findExternalLabels().map(([element, edge]) => {
+                    const offset = grid[edge] - element.getBoundingClientRect()[edge];
+                    element.style.setProperty('--ml-home-label-offset', `${offset}px`);
+                    element.classList.add('ml-looks-home-label');
+                    return element;
+                });
+            }
         };
         alignToProducts();
         window.addEventListener('load', alignToProducts);

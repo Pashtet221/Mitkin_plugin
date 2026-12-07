@@ -56,6 +56,15 @@
         width: var(--ml-home-width, auto);
         max-width: none;
     }
+    .ml-looks-home > .ml-intro {
+        width: 100%;
+        max-width: none;
+        margin-inline: 0;
+    }
+    .ml-looks-home-label {
+        position: relative;
+        left: var(--ml-home-label-offset);
+    }
 }
 .ml-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .ml-looks .ml-grid > .ml-card {
