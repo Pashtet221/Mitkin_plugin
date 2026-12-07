@@ -238,6 +238,12 @@
     text-align: start;
     font: 400 clamp(14px, 1.8vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
 }
+.ml-looks:not(.ml-looks-home) .ml-card-footer button.ml-open {
+    justify-content: flex-start;
+    max-width: none;
+    font-size: 14px !important;
+    white-space: nowrap;
+}
 .ml-looks .ml-card-footer .ml-open:hover { text-decoration: underline; }
 .ml-looks .ml-card-footer button.ml-open,
 .ml-looks .ml-card-footer button.ml-open > span {
