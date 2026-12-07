@@ -129,9 +129,21 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.16');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.17');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.15', true);
 });
+
+function mitkin_looks_store_attributes() {
+    ?>
+    data-endpoint="<?php echo esc_url(WC_AJAX::get_endpoint('mitkin_add_look')); ?>"
+        data-cart="<?php echo esc_url(wc_get_cart_url()); ?>"
+        data-money="<?php echo esc_attr(wp_json_encode([
+            'format' => get_woocommerce_price_format(), 'symbol' => get_woocommerce_currency_symbol(),
+            'decimals' => wc_get_price_decimals(), 'decimal' => wc_get_price_decimal_separator(),
+            'thousand' => wc_get_price_thousand_separator(),
+        ])); ?>"
+    <?php
+}
 
 add_shortcode('mitkin_looks', static function ($attributes) {
     $attributes = shortcode_atts(['ids' => '', 'heading' => 'yes', 'limit' => '', 'all_url' => '', 'size_chart_url' => ''], $attributes, 'mitkin_looks');
@@ -146,13 +158,7 @@ add_shortcode('mitkin_looks', static function ($attributes) {
     wp_enqueue_script('mitkin-looks');
     ob_start();
     ?>
-    <section class="ml-looks<?php if (is_front_page()) : ?> ml-looks-home<?php endif; ?>" data-endpoint="<?php echo esc_url(WC_AJAX::get_endpoint('mitkin_add_look')); ?>"
-        data-cart="<?php echo esc_url(wc_get_cart_url()); ?>"
-        data-money="<?php echo esc_attr(wp_json_encode([
-            'format' => get_woocommerce_price_format(), 'symbol' => get_woocommerce_currency_symbol(),
-            'decimals' => wc_get_price_decimals(), 'decimal' => wc_get_price_decimal_separator(),
-            'thousand' => wc_get_price_thousand_separator(),
-        ])); ?>">
+    <section class="ml-looks<?php if (is_front_page()) : ?> ml-looks-home<?php endif; ?>" <?php mitkin_looks_store_attributes(); ?>>
         <?php if ($attributes['heading'] !== 'no' || $all_url) : ?>
             <header class="ml-intro">
                 <?php if ($attributes['heading'] !== 'no') : ?>
@@ -175,11 +181,11 @@ add_shortcode('mitkin_looks', static function ($attributes) {
     return ob_get_clean();
 });
 
-function mitkin_looks_render($look, $size_chart_url = '') {
+function mitkin_looks_get_display_data($look_id) {
     $rows = [];
     $base = $sale = 0;
     $complete = true;
-    foreach (mitkin_looks_config($look->ID) as $product_id => $allowed) {
+    foreach (mitkin_looks_config($look_id) as $product_id => $allowed) {
         $product = wc_get_product($product_id);
         $choices = mitkin_looks_choices($product, $allowed);
         if (!$product) {
@@ -197,11 +203,15 @@ function mitkin_looks_render($look, $size_chart_url = '') {
         $base += wc_get_price_to_display($choices[0]);
         $sale += wc_get_price_to_display($choices[0], ['price' => mitkin_looks_sale_price($choices[0]->get_price())]);
     }
+    return [$rows, $base, $sale, $complete];
+}
+
+function mitkin_looks_render($look, $size_chart_url = '') {
+    [$rows, $base, $sale, $complete] = mitkin_looks_get_display_data($look->ID);
     if (count($rows) < 2) {
         return false;
     }
     $title = get_the_title($look);
-    $photo = absint(get_post_meta($look->ID, '_mitkin_photo', true)) ?: get_post_thumbnail_id($look);
     $dialog = wp_unique_id('mitkin-look-');
     ?>
     <article class="ml-card">
@@ -231,33 +241,41 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                 <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры <span aria-hidden="true">→</span></button>
             </div>
         </div>
-        <dialog class="ml-dialog" id="<?php echo esc_attr($dialog); ?>" aria-labelledby="<?php echo esc_attr($dialog . '-title'); ?>">
-            <div class="ml-dialog-layout<?php echo $photo ? ' ml-has-photo' : ''; ?>">
-                <button class="ml-close" type="button" aria-label="Закрыть">×</button>
-                <?php if ($photo) : ?>
-                    <div class="ml-look-photo"><?php echo wp_get_attachment_image($photo, 'large', false, ['loading' => 'lazy']); ?></div>
-                <?php endif; ?>
-                <form class="ml-form" data-complete="<?php echo $complete ? '1' : '0'; ?>">
-                    <h2 id="<?php echo esc_attr($dialog . '-title'); ?>"><?php echo esc_html($title); ?></h2>
-                    <p class="ml-subtitle">Соберите образ и выберите размеры</p>
-                    <?php if ($complete) : ?><p class="ml-offer"><strong>Выгода 7%</strong> <em>при покупке полного образа</em></p><?php endif; ?>
-                    <input type="hidden" name="look" value="<?php echo esc_attr($look->ID); ?>">
-                    <?php foreach ($rows as [$product, $choices]) {
-                        mitkin_looks_render_row($product, $choices, $dialog, $size_chart_url);
-                    } ?>
-                    <div class="ml-totals" aria-live="polite">
-                        <div><span>Стоимость выбранных вещей</span><span data-base></span></div>
-                        <div class="ml-discount" hidden><span>Скидка 7%</span><span data-discount></span></div>
-                        <div class="ml-grand"><strong>Итого</strong><strong data-total></strong></div>
-                    </div>
-                    <p class="ml-error" role="alert" hidden></p>
-                    <button class="ml-button ml-add" type="submit">Добавить в корзину</button>
-                </form>
-            </div>
-        </dialog>
+        <?php mitkin_looks_render_dialog($look, $rows, $complete, $dialog, $size_chart_url); ?>
     </article>
     <?php
     return true;
+}
+
+function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $size_chart_url) {
+    $title = get_the_title($look);
+    $photo = absint(get_post_meta($look->ID, '_mitkin_photo', true)) ?: get_post_thumbnail_id($look);
+    ?>
+    <dialog class="ml-dialog" id="<?php echo esc_attr($dialog); ?>" aria-labelledby="<?php echo esc_attr($dialog . '-title'); ?>">
+        <div class="ml-dialog-layout<?php echo $photo ? ' ml-has-photo' : ''; ?>">
+            <button class="ml-close" type="button" aria-label="Закрыть">×</button>
+            <?php if ($photo) : ?>
+                <div class="ml-look-photo"><?php echo wp_get_attachment_image($photo, 'large', false, ['loading' => 'lazy']); ?></div>
+            <?php endif; ?>
+            <form class="ml-form" data-complete="<?php echo $complete ? '1' : '0'; ?>">
+                <h2 id="<?php echo esc_attr($dialog . '-title'); ?>"><?php echo esc_html($title); ?></h2>
+                <p class="ml-subtitle">Соберите образ и выберите размеры</p>
+                <?php if ($complete) : ?><p class="ml-offer"><strong>Выгода 7%</strong> <em>при покупке полного образа</em></p><?php endif; ?>
+                <input type="hidden" name="look" value="<?php echo esc_attr($look->ID); ?>">
+                <?php foreach ($rows as [$product, $choices]) {
+                    mitkin_looks_render_row($product, $choices, $dialog, $size_chart_url);
+                } ?>
+                <div class="ml-totals" aria-live="polite">
+                    <div><span>Стоимость выбранных вещей</span><span data-base></span></div>
+                    <div class="ml-discount" hidden><span>Скидка 7%</span><span data-discount></span></div>
+                    <div class="ml-grand"><strong>Итого</strong><strong data-total></strong></div>
+                </div>
+                <p class="ml-error" role="alert" hidden></p>
+                <button class="ml-button ml-add" type="submit">Добавить в корзину</button>
+            </form>
+        </div>
+    </dialog>
+    <?php
 }
 
 function mitkin_looks_render_cover($look, array $rows) {

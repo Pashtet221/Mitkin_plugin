@@ -389,3 +389,74 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-checkout-look-subtotal del { opacity: .7; }
 .ml-checkout-look-subtotal strong { white-space: nowrap; }
 .ml-checkout-look-discount { color: #424b23; }
+
+.ml-product-look {
+    --ml-ink: #292d30;
+    --ml-olive: #34383b;
+    --ml-olive-dark: #202326;
+    --ml-border: #b6b5b2;
+    margin-block: 24px;
+}
+.ml-product-look .ml-product-look-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(16px, 2.5vw, 36px);
+    align-items: center;
+    border: 1px solid var(--ml-border);
+    border-radius: 14px;
+    background: #f8f6f2;
+    padding: clamp(16px, 2.5vw, 32px);
+}
+.ml-product-look-intro h2 {
+    font-size: clamp(23px, 2.5vw, 36px);
+    overflow-wrap: anywhere;
+}
+.ml-product-look-intro p { margin: 8px 0 0; }
+.ml-product-look .ml-product-look-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+.ml-product-look-items li { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.ml-product-look .ml-product-look-items img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 0 0 6px;
+}
+.ml-product-look-items li > :is(strong, span) { display: block; }
+.ml-product-look-summary {
+    display: grid;
+    gap: 6px;
+    border-inline-start: 1px solid var(--ml-border);
+    padding-inline-start: clamp(12px, 2vw, 28px);
+}
+.ml-product-look-saving { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ml-product-look-saving > span {
+    background: var(--ml-olive);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+}
+.ml-product-look-price { font-size: clamp(23px, 2.6vw, 36px); }
+.ml-product-look .ml-product-look-summary button.ml-open {
+    margin-top: 6px;
+    color: #fff !important;
+    background: var(--ml-olive) !important;
+}
+.ml-product-look .ml-product-look-summary button.ml-open:hover { background: var(--ml-olive-dark) !important; }
+@media (max-width: 850px) {
+    .ml-product-look .ml-product-look-card { grid-template-columns: minmax(0, 1fr); }
+    .ml-product-look-summary {
+        border-inline-start: 0;
+        border-top: 1px solid var(--ml-border);
+        padding: 12px 0 0;
+    }
+}
