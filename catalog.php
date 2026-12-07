@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.9');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.10');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.5', true);
 });
 
@@ -206,8 +206,13 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     ?>
     <article class="ml-card">
         <div class="ml-card-body">
-            <h3><?php echo esc_html($title); ?></h3>
-            <p class="ml-caption"><?php if ($complete) : ?><em>Выгода 7%</em><?php else : echo esc_html(mitkin_looks_count(count($rows))); endif; ?></p>
+            <div class="ml-card-heading">
+                <h3><?php echo esc_html($title); ?></h3>
+                <p class="ml-caption">
+                    <?php echo esc_html(mitkin_looks_count(count($rows))); ?>
+                    <?php if ($complete) : ?> · −7%<?php endif; ?>
+                </p>
+            </div>
             <div class="ml-card-media">
                 <?php mitkin_looks_render_cover($look, $rows); ?>
                 <ul class="ml-thumbs">
@@ -218,11 +223,13 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                     <?php endforeach; ?>
                 </ul>
             </div>
-            <div class="ml-card-price">
-                <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
-                <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
+            <div class="ml-card-footer">
+                <div class="ml-card-price">
+                    <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
+                    <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
+                </div>
+                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры <span aria-hidden="true">→</span></button>
             </div>
-            <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры <span aria-hidden="true">→</span></button>
         </div>
         <dialog class="ml-dialog" id="<?php echo esc_attr($dialog); ?>" aria-labelledby="<?php echo esc_attr($dialog . '-title'); ?>">
             <div class="ml-dialog-layout<?php echo $photo ? ' ml-has-photo' : ''; ?>">
