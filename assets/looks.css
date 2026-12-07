@@ -218,11 +218,15 @@
     border: 0;
     background: transparent !important;
     box-shadow: none;
-    color: #20282d;
     text-align: start;
     font: 400 clamp(14px, 1.8vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
 }
 .ml-looks .ml-card-footer .ml-open:hover { text-decoration: underline; }
+.ml-looks .ml-card-footer button.ml-open,
+.ml-looks .ml-card-footer button.ml-open > span {
+    color: #000 !important;
+    -webkit-text-fill-color: currentColor !important;
+}
 .ml-card-footer .ml-open span { font-size: 1.2em; }
 html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-dialog {
