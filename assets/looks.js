@@ -1,4 +1,31 @@
 document.querySelectorAll('.ml-looks').forEach((section) => {
+    if (section.classList.contains('ml-looks-home')) {
+        const desktop = window.matchMedia('(min-width: 901px)');
+        const alignToProducts = () => {
+            section.style.removeProperty('--ml-home-offset');
+            section.style.removeProperty('--ml-home-width');
+            if (!desktop.matches) return;
+
+            const sectionBounds = section.getBoundingClientRect();
+            const viewport = document.documentElement.clientWidth;
+            const products = [...document.querySelectorAll('.wd-products')].reverse().find((grid) => {
+                if (!(section.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_PRECEDING)) return false;
+                const bounds = grid.getBoundingClientRect();
+                return bounds.width >= sectionBounds.width && bounds.height > 0
+                    && bounds.left >= 0 && bounds.right <= viewport;
+            });
+            const bounds = products?.getBoundingClientRect();
+            const left = bounds?.left ?? 16;
+            const width = bounds?.width ?? viewport - 32;
+
+            section.style.setProperty('--ml-home-offset', `${left - sectionBounds.left}px`);
+            section.style.setProperty('--ml-home-width', `${width}px`);
+        };
+        alignToProducts();
+        window.addEventListener('load', alignToProducts);
+        window.addEventListener('resize', alignToProducts);
+    }
+
     const currency = JSON.parse(section.dataset.money);
     const currencySymbol = new DOMParser().parseFromString(currency.symbol, 'text/html').body.textContent;
     const price = (value) => {

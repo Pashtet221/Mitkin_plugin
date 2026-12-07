@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.11');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.5', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.12');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.12', true);
 });
 
 add_shortcode('mitkin_looks', static function ($attributes) {
@@ -146,7 +146,7 @@ add_shortcode('mitkin_looks', static function ($attributes) {
     wp_enqueue_script('mitkin-looks');
     ob_start();
     ?>
-    <section class="ml-looks" data-endpoint="<?php echo esc_url(WC_AJAX::get_endpoint('mitkin_add_look')); ?>"
+    <section class="ml-looks<?php if (is_front_page()) : ?> ml-looks-home<?php endif; ?>" data-endpoint="<?php echo esc_url(WC_AJAX::get_endpoint('mitkin_add_look')); ?>"
         data-cart="<?php echo esc_url(wc_get_cart_url()); ?>"
         data-money="<?php echo esc_attr(wp_json_encode([
             'format' => get_woocommerce_price_format(), 'symbol' => get_woocommerce_currency_symbol(),

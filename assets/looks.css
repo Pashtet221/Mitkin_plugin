@@ -49,6 +49,14 @@
     text-decoration: none;
 }
 .ml-looks .ml-intro .ml-all:hover { background: var(--ml-olive-dark); }
+@media (min-width: 901px) {
+    .ml-looks.ml-looks-home {
+        position: relative;
+        left: var(--ml-home-offset, 0px);
+        width: var(--ml-home-width, auto);
+        max-width: none;
+    }
+}
 .ml-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .ml-looks .ml-grid > .ml-card {
     min-width: 0;
