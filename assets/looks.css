@@ -61,9 +61,14 @@
         max-width: none;
         margin-inline: 0;
     }
-    .ml-looks-home-label {
+    .ml-looks-home-header {
         position: relative;
-        left: var(--ml-home-label-offset);
+        left: var(--ml-home-header-offset, 0px);
+        box-sizing: border-box;
+        flex-shrink: 0;
+        width: var(--ml-home-header-width) !important;
+        max-width: none !important;
+        padding-inline: 0 !important;
     }
 }
 .ml-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }

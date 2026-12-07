@@ -1,8 +1,8 @@
 document.querySelectorAll('.ml-looks').forEach((section) => {
     if (section.classList.contains('ml-looks-home')) {
         const desktop = window.matchMedia('(min-width: 901px)');
-        let alignedLabels = [];
-        const findExternalLabels = () => {
+        let alignedHeader;
+        const findExternalHeader = () => {
             const gridTop = section.getBoundingClientRect().top;
             const preceding = (selector, matches) => [...document.querySelectorAll(selector)].reverse().find((element) => {
                 if (!(section.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING)
@@ -11,24 +11,26 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 return bounds.width > 0 && bounds.bottom <= gridTop && bounds.top >= gridTop - 350;
             });
             const title = preceding('h1, h2, h3, .elementor-heading-title', (text) => /^Готовые образы$/i.test(text));
-            if (!title) return [];
-
-            const caption = preceding('p, .elementor-heading-title', (text) => /^Скидка\s+7%\s+при покупке/i.test(text));
             const link = preceding('a', (text) => /^Смотреть\s+(?:коллекцию|все образы)/i.test(text));
-            return [
-                [title, 'left'],
-                ...(caption ? [[caption, 'left']] : []),
-                ...(link ? [[link, 'right']] : []),
-            ];
+            if (!title || !link) return null;
+
+            const containers = '.e-con-inner, .e-con, .elementor-container, .elementor-section';
+            for (let container = title.closest(containers); container; container = container.parentElement?.closest(containers)) {
+                if (container.contains(link) && !container.querySelector('.wd-products')) {
+                    return container;
+                }
+            }
+            return null;
         };
         const alignToProducts = () => {
             section.style.removeProperty('--ml-home-offset');
             section.style.removeProperty('--ml-home-width');
-            alignedLabels.forEach((element) => {
-                element.classList.remove('ml-looks-home-label');
-                element.style.removeProperty('--ml-home-label-offset');
-            });
-            alignedLabels = [];
+            if (alignedHeader) {
+                alignedHeader.classList.remove('ml-looks-home-header');
+                alignedHeader.style.removeProperty('--ml-home-header-width');
+                alignedHeader.style.removeProperty('--ml-home-header-offset');
+                alignedHeader = null;
+            }
             if (!desktop.matches) return;
 
             const sectionBounds = section.getBoundingClientRect();
@@ -43,18 +45,18 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             const left = bounds?.left ?? 16;
             const width = bounds?.width ?? viewport - 32;
 
-            section.style.setProperty('--ml-home-offset', `${left - sectionBounds.left}px`);
-            section.style.setProperty('--ml-home-width', `${width}px`);
-
-            if (!section.querySelector('.ml-intro')) {
-                const grid = section.querySelector('.ml-grid').getBoundingClientRect();
-                alignedLabels = findExternalLabels().map(([element, edge]) => {
-                    const offset = grid[edge] - element.getBoundingClientRect()[edge];
-                    element.style.setProperty('--ml-home-label-offset', `${offset}px`);
-                    element.classList.add('ml-looks-home-label');
-                    return element;
-                });
+            alignedHeader = findExternalHeader();
+            if (alignedHeader) {
+                alignedHeader.style.setProperty('--ml-home-header-width', `${width}px`);
+                alignedHeader.classList.add('ml-looks-home-header');
+                const offset = left - alignedHeader.getBoundingClientRect().left;
+                alignedHeader.style.setProperty('--ml-home-header-offset', `${offset}px`);
             }
+
+            // The Elementor container may also wrap the shortcode.
+            section.style.setProperty('--ml-home-width', `${width}px`);
+            const offset = left - section.getBoundingClientRect().left;
+            section.style.setProperty('--ml-home-offset', `${offset}px`);
         };
         alignToProducts();
         window.addEventListener('load', alignToProducts);
