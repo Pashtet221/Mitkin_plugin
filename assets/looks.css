@@ -267,7 +267,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 }
 .ml-dialog::backdrop { background: #211d17a3; backdrop-filter: blur(3px); }
 .ml-dialog-layout { position: relative; }
-.ml-dialog-layout.ml-has-photo { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); }
+.ml-dialog-layout.ml-has-photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ml-look-photo { position: relative; background: #eae3d8; }
 .ml-dialog .ml-look-photo > img {
     position: absolute;
