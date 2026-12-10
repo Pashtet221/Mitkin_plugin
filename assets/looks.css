@@ -244,9 +244,14 @@
 .ml-looks .ml-card-footer button.ml-open {
     color: #000 !important;
     -webkit-text-fill-color: currentColor !important;
-    text-decoration: underline solid !important;
-    text-decoration-skip-ink: none !important;
-    text-underline-offset: .18em;
+    text-decoration: none !important;
+}
+.ml-looks .ml-card-footer button.ml-open > .ml-open-label {
+    display: inline-block;
+    padding-bottom: .12em;
+    border-bottom: 1px solid currentColor !important;
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
 }
 .ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
     color: #4b5526 !important;
