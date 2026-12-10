@@ -225,10 +225,8 @@
 .ml-looks button.ml-button:hover { background: var(--ml-olive-dark); }
 .ml-looks button.ml-button:disabled { opacity: .55; cursor: default; }
 .ml-looks .ml-card-footer .ml-open {
-    display: inline-flex;
+    display: inline-block;
     flex: 0 0 auto;
-    align-items: center;
-    gap: 5px;
     width: auto;
     max-width: 50%;
     padding: 0;
@@ -239,18 +237,19 @@
     font: 400 clamp(14px, 1.8vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
 }
 .ml-looks:not(.ml-looks-home) .ml-card-footer button.ml-open {
-    justify-content: flex-start;
     max-width: none;
     font-size: 14px !important;
     white-space: nowrap;
 }
-.ml-looks .ml-card-footer .ml-open:hover { text-decoration: underline; }
-.ml-looks .ml-card-footer button.ml-open,
-.ml-looks .ml-card-footer button.ml-open > span {
+.ml-looks .ml-card-footer button.ml-open {
     color: #000 !important;
     -webkit-text-fill-color: currentColor !important;
+    text-decoration: underline !important;
+    text-underline-offset: .18em;
 }
-.ml-card-footer .ml-open span { font-size: 1.2em; }
+.ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
+    color: #4b5526 !important;
+}
 html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-dialog {
     inset: 0;
