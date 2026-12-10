@@ -1,10 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
 
-add_filter('woocommerce_order_button_text', static function () {
-    return 'Оформить заказ';
-}, PHP_INT_MAX);
-
 // Scope presentation filters to the classic order review, including AJAX refreshes.
 add_action('woocommerce_before_template_part', static function ($template) {
     if ($template === 'checkout/review-order.php') {
