@@ -244,7 +244,8 @@
 .ml-looks .ml-card-footer button.ml-open {
     color: #000 !important;
     -webkit-text-fill-color: currentColor !important;
-    text-decoration: underline !important;
+    text-decoration: underline solid !important;
+    text-decoration-skip-ink: none !important;
     text-underline-offset: .18em;
 }
 .ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
