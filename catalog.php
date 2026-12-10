@@ -238,7 +238,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                     <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
                     <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
                 </div>
-                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>Выбрать размеры</button>
+                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>><span class="ml-open-label">Выбрать размеры</span></button>
             </div>
         </div>
         <?php mitkin_looks_render_dialog($look, $rows, $complete, $dialog, $size_chart_url); ?>
