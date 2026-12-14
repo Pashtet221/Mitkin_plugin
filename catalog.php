@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.21');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.15', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.22');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.22', true);
 });
 
 function mitkin_looks_store_attributes() {
@@ -249,13 +249,25 @@ function mitkin_looks_render($look, $size_chart_url = '') {
 
 function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $size_chart_url) {
     $title = get_the_title($look);
-    $photo = absint(get_post_meta($look->ID, '_mitkin_photo', true)) ?: get_post_thumbnail_id($look);
+    $photo = absint(get_post_meta($look->ID, '_mitkin_photo', true));
+    $image_ids = array_merge([$photo], mitkin_looks_image_ids($look, $rows));
+    $photos = mitkin_looks_gallery_images($image_ids, '(max-width: 680px) 100vw, 575px');
     ?>
     <dialog class="ml-dialog" id="<?php echo esc_attr($dialog); ?>" aria-labelledby="<?php echo esc_attr($dialog . '-title'); ?>">
-        <div class="ml-dialog-layout<?php echo $photo ? ' ml-has-photo' : ''; ?>">
+        <div class="ml-dialog-layout<?php echo $photos ? ' ml-has-photo' : ''; ?>">
             <button class="ml-close" type="button" aria-label="Закрыть">×</button>
-            <?php if ($photo) : ?>
-                <div class="ml-look-photo"><?php echo wp_get_attachment_image($photo, 'large', false, ['loading' => 'lazy']); ?></div>
+            <?php if ($photos) : ?>
+                <div class="ml-look-photo">
+                    <?php foreach ($photos as $index => $image) : ?>
+                        <div class="ml-dialog-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
+                    <?php endforeach; ?>
+                    <?php if (count($photos) > 1) : ?>
+                        <div class="ml-dialog-gallery-controls" hidden>
+                            <button type="button" class="ml-dialog-prev" aria-label="Предыдущее фото">‹</button>
+                            <button type="button" class="ml-dialog-next" aria-label="Следующее фото">›</button>
+                        </div>
+                    <?php endif; ?>
+                </div>
             <?php endif; ?>
             <form class="ml-form" data-complete="<?php echo $complete ? '1' : '0'; ?>">
                 <h2 id="<?php echo esc_attr($dialog . '-title'); ?>"><?php echo esc_html($title); ?></h2>
@@ -278,22 +290,31 @@ function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $siz
     <?php
 }
 
-function mitkin_looks_render_cover($look, array $rows) {
+function mitkin_looks_image_ids($look, array $rows) {
     $image_ids = [get_post_thumbnail_id($look)];
     foreach ($rows as [$product]) {
         $image_ids[] = $product->get_image_id();
         $image_ids = array_merge($image_ids, $product->get_gallery_image_ids());
     }
 
+    return $image_ids;
+}
+
+function mitkin_looks_gallery_images(array $image_ids, $sizes) {
     $slides = [];
     foreach (array_unique(array_filter($image_ids)) as $image_id) {
         $image = wp_get_attachment_image($image_id, 'full', false, [
-            'sizes' => '(max-width: 680px) 56vw, (max-width: 900px) 28vw, 19vw',
+            'sizes' => $sizes,
         ]);
         if ($image) {
             $slides[] = $image;
         }
     }
+    return $slides;
+}
+
+function mitkin_looks_render_cover($look, array $rows) {
+    $slides = mitkin_looks_gallery_images(mitkin_looks_image_ids($look, $rows), '(max-width: 680px) 56vw, (max-width: 900px) 28vw, 19vw');
     if (!$slides) {
         $slides[] = wc_placeholder_img('woocommerce_single');
     }

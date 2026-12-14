@@ -274,7 +274,9 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-dialog-layout { position: relative; }
 .ml-dialog-layout.ml-has-photo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ml-look-photo { position: relative; background: #eae3d8; }
-.ml-dialog .ml-look-photo > img {
+.ml-dialog-slide { position: absolute; inset: 0; }
+.ml-look-photo [hidden] { display: none !important; }
+.ml-dialog .ml-look-photo .ml-dialog-slide > img {
     position: absolute;
     inset: 0;
     display: block;
@@ -283,6 +285,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     object-fit: cover;
     object-position: center top;
 }
+.ml-dialog-gallery-controls { display: none; }
 .ml-form { position: relative; margin: 0; padding: clamp(24px, 4vw, 48px); }
 .ml-dialog h2 { font-size: clamp(30px, 4vw, 52px); margin: 0 34px 4px 0; overflow-wrap: anywhere; }
 .ml-subtitle { font-size: clamp(17px, 2vw, 23px); color: var(--ml-muted); margin: 0 0 20px; }
@@ -356,7 +359,31 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
     .ml-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .ml-dialog-layout.ml-has-photo { display: block; }
-    .ml-look-photo { height: clamp(140px, 40vw, 220px); }
+    .ml-dialog .ml-look-photo {
+        height: min(112vw, 55vh);
+        height: min(112vw, 55svh);
+        touch-action: pan-y pinch-zoom;
+    }
+    .ml-dialog .ml-look-photo .ml-dialog-slide > img {
+        object-fit: contain !important;
+        object-position: center;
+    }
+    .ml-dialog-gallery-controls { display: contents; }
+    .ml-dialog .ml-dialog-gallery-controls > button {
+        position: absolute;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        min-height: 40px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--ml-paper);
+        color: var(--ml-ink);
+        font: 28px/1 Arial, sans-serif;
+    }
+    .ml-dialog-prev { inset-inline-start: 8px; }
+    .ml-dialog-next { inset-inline-end: 8px; }
     .ml-has-photo .ml-close { background: var(--ml-paper); border-radius: 50%; }
     .ml-form { padding: 24px 16px; }
 }

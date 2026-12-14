@@ -91,6 +91,42 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
         }
 
         const dialog = card.querySelector('dialog');
+        const gallery = dialog.querySelector('.ml-look-photo');
+        const controls = gallery?.querySelector('.ml-dialog-gallery-controls');
+        if (controls) {
+            const photos = [...gallery.querySelectorAll('.ml-dialog-slide')];
+            const mobile = window.matchMedia('(max-width: 680px)');
+            let current = 0;
+            let start;
+
+            const showPhoto = (index) => {
+                photos[current].hidden = true;
+                current = (index + photos.length) % photos.length;
+                photos[current].hidden = false;
+            };
+            controls.querySelector('.ml-dialog-prev').addEventListener('click', () => showPhoto(current - 1));
+            controls.querySelector('.ml-dialog-next').addEventListener('click', () => showPhoto(current + 1));
+            gallery.addEventListener('pointerdown', (event) => {
+                if (!mobile.matches || event.pointerType !== 'touch' || !event.isPrimary
+                    || controls.contains(event.target)) return;
+                start = {id: event.pointerId, x: event.clientX, y: event.clientY};
+            });
+            gallery.addEventListener('pointercancel', () => { start = null; });
+            gallery.addEventListener('pointerup', (event) => {
+                if (!start || start.id !== event.pointerId) return;
+                const dx = event.clientX - start.x;
+                const dy = event.clientY - start.y;
+                start = null;
+                if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                    showPhoto(current + (dx < 0 ? 1 : -1));
+                }
+            });
+            mobile.addEventListener('change', () => {
+                start = null;
+                if (!mobile.matches) showPhoto(0);
+            });
+            controls.hidden = false;
+        }
         const form = dialog.querySelector('form');
         const open = card.querySelector('.ml-open');
         const add = form.querySelector('.ml-add');
