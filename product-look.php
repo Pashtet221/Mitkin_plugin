@@ -1,6 +1,13 @@
 <?php
 defined('ABSPATH') || exit;
 
+add_filter('gettext_woodmart', static function ($translated, $original) {
+    if (did_action('wp') && is_product() && strcasecmp(trim($original), 'Frequently bought together') === 0) {
+        return 'Соберите готовый образ';
+    }
+    return $translated;
+}, 10, 2);
+
 add_action('add_meta_boxes_product', static function () {
     add_meta_box('mitkin_product_look', 'Готовый образ для страницы товара', 'mitkin_looks_product_admin_box', 'product', 'side');
 });

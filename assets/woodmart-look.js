@@ -1,17 +1,19 @@
 jQuery(($) => {
-    const titleText = /^Часто покупают вместе$/i;
+    const titleText = /^(?:Часто покупают вместе|Frequently bought together|Соберите готовый образ)$/i;
     const blocks = new Set(document.querySelectorAll('.wd-fbt'));
-    document.querySelectorAll('h2, h3, h4, .title, .wd-fbt-title').forEach((heading) => {
-        if (!titleText.test(heading.textContent.trim())) return;
-        const widget = heading.closest('.elementor-widget, .wd-single-fbt, .wd-fbt');
+    document.querySelectorAll('h1, h2, h3, h4, h5, h6, .title, .wd-fbt-title, .elementor-heading-title').forEach((heading) => {
+        if (!titleText.test(heading.textContent.replace(/\s+/g, ' ').trim())) return;
+        const widget = heading.closest('.wd-fbt, .wd-single-fbt, .elementor-widget');
         if (widget?.querySelector('form input[type="checkbox"]')) blocks.add(widget);
+
+        // A custom Elementor heading can be a separate widget from the form.
+        if (heading.textContent.trim() !== 'Соберите готовый образ') {
+            heading.textContent = 'Соберите готовый образ';
+        }
     });
 
     blocks.forEach((block) => {
         block.classList.add('ml-woodmart-look');
-        const title = [...block.querySelectorAll('h2, h3, h4, .title, .wd-fbt-title')].find((heading) => titleText.test(heading.textContent.trim()));
-        if (title) title.textContent = 'Соберите готовый образ';
-
         const track = block.querySelector('.wd-carousel-wrap, .swiper-wrapper');
         if (track) track.classList.add('ml-woodmart-look-items');
 
