@@ -380,7 +380,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot {
         display: grid;
         place-items: center;
-        width: 24px;
+        width: 16px;
         height: 24px;
         min-width: 0;
         min-height: 0;
@@ -388,23 +388,22 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         padding: 0;
         background: transparent !important;
         pointer-events: auto;
+        transition: width 180ms ease;
     }
+    .ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot[aria-current="true"] { width: 42px; }
     .ml-dialog .ml-photo-dot::before,
     .ml-dialog .ml-photo-dot::after { content: none !important; }
     .ml-dialog .ml-photo-dot > span {
-        width: 7px;
-        height: 7px;
+        width: 4px;
+        height: 4px;
         border-radius: 999px;
         background: #fff;
-        box-shadow: 0 0 0 1px #242019;
-        transition: transform 180ms ease, background-color 180ms ease;
+        box-shadow: 0 1px 3px #0008;
+        transition: width 180ms ease;
     }
-    .ml-dialog .ml-photo-dot[aria-current="true"] > span {
-        background: #242019;
-        box-shadow: 0 0 0 1px #fff;
-        transform: scaleX(2.5);
-    }
+    .ml-dialog .ml-photo-dot[aria-current="true"] > span { width: 36px; }
     @media (prefers-reduced-motion: reduce) {
+        .ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot,
         .ml-dialog .ml-photo-dot > span { transition: none; }
     }
     .ml-has-photo .ml-close { z-index: 2; background: var(--ml-paper); border-radius: 50%; }
