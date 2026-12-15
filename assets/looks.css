@@ -368,11 +368,19 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         object-fit: contain !important;
         object-position: center;
     }
-    .ml-dialog-gallery-controls { display: contents; }
-    .ml-dialog .ml-dialog-gallery-controls > button {
+    .ml-dialog-gallery-controls {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .ml-dialog .ml-dialog-gallery-controls > .ml-photo-nav {
         position: absolute;
         inset-block-start: 50%;
         transform: translateY(-50%);
+        display: grid;
+        place-items: center;
         width: 40px;
         min-height: 40px;
         padding: 0;
@@ -380,11 +388,22 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         border-radius: 50%;
         background: var(--ml-paper);
         color: var(--ml-ink);
-        font: 28px/1 Arial, sans-serif;
+        pointer-events: auto;
     }
-    .ml-dialog-prev { inset-inline-start: 8px; }
-    .ml-dialog-next { inset-inline-end: 8px; }
-    .ml-has-photo .ml-close { background: var(--ml-paper); border-radius: 50%; }
+    .ml-dialog .ml-photo-nav::before,
+    .ml-dialog .ml-photo-nav::after { content: none !important; }
+    .ml-dialog .ml-photo-nav > span {
+        width: 9px;
+        height: 9px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+        pointer-events: none;
+    }
+    .ml-photo-nav-prev { inset-inline-start: 8px; }
+    .ml-photo-nav-next { inset-inline-end: 8px; }
+    .ml-dialog .ml-photo-nav-prev > span { transform: rotate(135deg); }
+    .ml-has-photo .ml-close { z-index: 2; background: var(--ml-paper); border-radius: 50%; }
     .ml-form { padding: 24px 16px; }
 }
 @media (max-width: 490px) {

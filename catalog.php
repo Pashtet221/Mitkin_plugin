@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.22');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.22', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.23');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.23', true);
 });
 
 function mitkin_looks_store_attributes() {
@@ -263,8 +263,8 @@ function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $siz
                     <?php endforeach; ?>
                     <?php if (count($photos) > 1) : ?>
                         <div class="ml-dialog-gallery-controls" hidden>
-                            <button type="button" class="ml-dialog-prev" aria-label="Предыдущее фото">‹</button>
-                            <button type="button" class="ml-dialog-next" aria-label="Следующее фото">›</button>
+                            <button type="button" class="ml-photo-nav ml-photo-nav-prev" data-ml-photo-step="-1" aria-label="Предыдущее фото"><span aria-hidden="true"></span></button>
+                            <button type="button" class="ml-photo-nav ml-photo-nav-next" data-ml-photo-step="1" aria-label="Следующее фото"><span aria-hidden="true"></span></button>
                         </div>
                     <?php endif; ?>
                 </div>

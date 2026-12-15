@@ -104,8 +104,12 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 current = (index + photos.length) % photos.length;
                 photos[current].hidden = false;
             };
-            controls.querySelector('.ml-dialog-prev').addEventListener('click', () => showPhoto(current - 1));
-            controls.querySelector('.ml-dialog-next').addEventListener('click', () => showPhoto(current + 1));
+            controls.querySelectorAll('[data-ml-photo-step]').forEach((button) => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    showPhoto(current + Number(button.dataset.mlPhotoStep));
+                });
+            });
             gallery.addEventListener('pointerdown', (event) => {
                 if (!mobile.matches || event.pointerType !== 'touch' || !event.isPrimary
                     || controls.contains(event.target)) return;
