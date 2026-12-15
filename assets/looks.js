@@ -95,19 +95,24 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
         const controls = gallery?.querySelector('.ml-dialog-gallery-controls');
         if (controls) {
             const photos = [...gallery.querySelectorAll('.ml-dialog-slide')];
+            const dots = [...controls.querySelectorAll('.ml-photo-dot')];
             const mobile = window.matchMedia('(max-width: 680px)');
             let current = 0;
             let start;
 
             const showPhoto = (index) => {
+                const next = (index + photos.length) % photos.length;
+                if (next === current) return;
                 photos[current].hidden = true;
-                current = (index + photos.length) % photos.length;
+                dots[current].removeAttribute('aria-current');
+                current = next;
                 photos[current].hidden = false;
+                dots[current].setAttribute('aria-current', 'true');
             };
-            controls.querySelectorAll('[data-ml-photo-step]').forEach((button) => {
+            dots.forEach((button) => {
                 button.addEventListener('click', (event) => {
                     event.stopPropagation();
-                    showPhoto(current + Number(button.dataset.mlPhotoStep));
+                    showPhoto(Number(button.dataset.mlPhotoIndex));
                 });
             });
             gallery.addEventListener('pointerdown', (event) => {

@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.23');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.23', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.24');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.24', true);
 });
 
 function mitkin_looks_store_attributes() {
@@ -262,9 +262,13 @@ function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $siz
                         <div class="ml-dialog-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
                     <?php endforeach; ?>
                     <?php if (count($photos) > 1) : ?>
-                        <div class="ml-dialog-gallery-controls" hidden>
-                            <button type="button" class="ml-photo-nav ml-photo-nav-prev" data-ml-photo-step="-1" aria-label="Предыдущее фото"><span aria-hidden="true"></span></button>
-                            <button type="button" class="ml-photo-nav ml-photo-nav-next" data-ml-photo-step="1" aria-label="Следующее фото"><span aria-hidden="true"></span></button>
+                        <div class="ml-dialog-gallery-controls" role="group" aria-label="Фотографии образа" hidden>
+                            <?php foreach ($photos as $index => $image) : ?>
+                                <button type="button" class="ml-photo-dot"
+                                    data-ml-photo-index="<?php echo esc_attr($index); ?>"
+                                    aria-label="<?php echo esc_attr(sprintf('Фото %d из %d', $index + 1, count($photos))); ?>"
+                                    <?php if ($index === 0) : ?>aria-current="true"<?php endif; ?>><span aria-hidden="true"></span></button>
+                            <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
                 </div>

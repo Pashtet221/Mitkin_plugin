@@ -369,40 +369,44 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         object-position: center;
     }
     .ml-dialog-gallery-controls {
-        display: block;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         position: absolute;
-        inset: 0;
+        inset: auto 8px 8px;
         z-index: 1;
         pointer-events: none;
     }
-    .ml-dialog .ml-dialog-gallery-controls > .ml-photo-nav {
-        position: absolute;
-        inset-block-start: 50%;
-        transform: translateY(-50%);
+    .ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot {
         display: grid;
         place-items: center;
-        width: 40px;
-        min-height: 40px;
-        padding: 0;
+        width: 24px;
+        height: 24px;
+        min-width: 0;
+        min-height: 0;
         border: 0;
-        border-radius: 50%;
-        background: var(--ml-paper);
-        color: var(--ml-ink);
+        padding: 0;
+        background: transparent !important;
         pointer-events: auto;
     }
-    .ml-dialog .ml-photo-nav::before,
-    .ml-dialog .ml-photo-nav::after { content: none !important; }
-    .ml-dialog .ml-photo-nav > span {
-        width: 9px;
-        height: 9px;
-        border: solid currentColor;
-        border-width: 0 2px 2px 0;
-        transform: rotate(-45deg);
-        pointer-events: none;
+    .ml-dialog .ml-photo-dot::before,
+    .ml-dialog .ml-photo-dot::after { content: none !important; }
+    .ml-dialog .ml-photo-dot > span {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 0 0 1px #242019;
+        transition: transform 180ms ease, background-color 180ms ease;
     }
-    .ml-photo-nav-prev { inset-inline-start: 8px; }
-    .ml-photo-nav-next { inset-inline-end: 8px; }
-    .ml-dialog .ml-photo-nav-prev > span { transform: rotate(135deg); }
+    .ml-dialog .ml-photo-dot[aria-current="true"] > span {
+        background: #242019;
+        box-shadow: 0 0 0 1px #fff;
+        transform: scaleX(2.5);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .ml-dialog .ml-photo-dot > span { transition: none; }
+    }
     .ml-has-photo .ml-close { z-index: 2; background: var(--ml-paper); border-radius: 50%; }
     .ml-form { padding: 24px 16px; }
 }
