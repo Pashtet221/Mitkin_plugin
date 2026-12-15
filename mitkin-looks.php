@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MITKIN — Готовые образы
  * Description: Витрина комплектов WooCommerce, выбор размеров и скидка 7% за полный образ.
- * Version: 1.0.27
+ * Version: 1.0.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce

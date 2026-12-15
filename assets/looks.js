@@ -181,7 +181,6 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
         }
 
         open.addEventListener('click', () => {
-            section.querySelector('.ml-product-look-confirmation')?.remove();
             dialog.showModal();
             dialog.querySelector('.ml-close').focus();
             update();
@@ -238,26 +237,6 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 const result = await response.json();
                 if (!result.success) {
                     throw new Error(result.data?.message || 'Не удалось добавить образ.');
-                }
-                if (section.classList.contains('ml-product-look')) {
-                    const status = document.createElement('p');
-                    status.className = 'ml-product-look-confirmation';
-                    status.setAttribute('role', 'status');
-                    status.textContent = 'Товары добавлены в корзину. ';
-                    const link = document.createElement('a');
-                    link.href = section.dataset.cart;
-                    link.textContent = 'Перейти в корзину';
-                    status.append(link);
-                    section.querySelector('.ml-product-look-summary').append(status);
-                    dialog.close();
-                    pending = false;
-                    add.textContent = 'Добавить в корзину';
-                    rows.forEach((row) => {
-                        if (row.querySelector('.ml-choice')) row.querySelector('.ml-select').disabled = false;
-                    });
-                    update();
-                    window.jQuery?.(document.body).trigger('wc_fragment_refresh');
-                    return;
                 }
                 window.location.assign(section.dataset.cart);
             } catch (error) {

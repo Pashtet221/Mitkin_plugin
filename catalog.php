@@ -129,11 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.26');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.26', true);
-    if (is_product()) {
-        wp_enqueue_script('mitkin-woodmart-look', plugins_url('assets/woodmart-look.js', __FILE__), ['jquery'], '1.0.27', true);
-    }
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.25');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.24', true);
 });
 
 function mitkin_looks_store_attributes() {

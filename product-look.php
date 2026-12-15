@@ -1,13 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
 
-add_filter('gettext_woodmart', static function ($translated, $original) {
-    if (did_action('wp') && is_product() && strcasecmp(trim($original), 'Frequently bought together') === 0) {
-        return 'Соберите готовый образ';
-    }
-    return $translated;
-}, 10, 2);
-
 add_action('add_meta_boxes_product', static function () {
     add_meta_box('mitkin_product_look', 'Готовый образ для страницы товара', 'mitkin_looks_product_admin_box', 'product', 'side');
 });
@@ -86,7 +79,7 @@ add_shortcode('mitkin_product_look', static function ($attributes) {
     <section class="ml-looks ml-product-look" <?php mitkin_looks_store_attributes(); ?>>
         <article class="ml-card ml-product-look-card">
             <header class="ml-product-look-intro">
-                <h2>Соберите готовый образ</h2>
+                <h2><?php echo esc_html('Соберите образ с «' . get_the_title($product_id) . '»'); ?></h2>
                 <?php if ($complete) : ?><p>Готовый комплект в стиле MITKIN со скидкой 7%</p><?php endif; ?>
             </header>
             <ul class="ml-product-look-items">
@@ -103,7 +96,7 @@ add_shortcode('mitkin_product_look', static function ($attributes) {
                     <div class="ml-product-look-saving"><del><?php echo wp_kses_post(wc_price($base)); ?></del><span>−7%</span></div>
                 <?php endif; ?>
                 <strong class="ml-product-look-price"><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
-                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>">Собрать образ <span class="ml-product-look-symbol" aria-hidden="true">→</span></button>
+                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>">Собрать образ <span aria-hidden="true">→</span></button>
             </div>
             <?php mitkin_looks_render_dialog($look, $rows, $complete, $dialog, esc_url($attributes['size_chart_url'])); ?>
         </article>
