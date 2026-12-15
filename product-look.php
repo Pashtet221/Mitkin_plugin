@@ -79,7 +79,7 @@ add_shortcode('mitkin_product_look', static function ($attributes) {
     <section class="ml-looks ml-product-look" <?php mitkin_looks_store_attributes(); ?>>
         <article class="ml-card ml-product-look-card">
             <header class="ml-product-look-intro">
-                <h2><?php echo esc_html('Соберите образ с «' . get_the_title($product_id) . '»'); ?></h2>
+                <h2>Соберите готовый образ</h2>
                 <?php if ($complete) : ?><p>Готовый комплект в стиле MITKIN со скидкой 7%</p><?php endif; ?>
             </header>
             <ul class="ml-product-look-items">
@@ -96,7 +96,7 @@ add_shortcode('mitkin_product_look', static function ($attributes) {
                     <div class="ml-product-look-saving"><del><?php echo wp_kses_post(wc_price($base)); ?></del><span>−7%</span></div>
                 <?php endif; ?>
                 <strong class="ml-product-look-price"><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
-                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>">Собрать образ <span aria-hidden="true">→</span></button>
+                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>">Собрать образ <span class="ml-product-look-symbol" aria-hidden="true">→</span></button>
             </div>
             <?php mitkin_looks_render_dialog($look, $rows, $complete, $dialog, esc_url($attributes['size_chart_url'])); ?>
         </article>
