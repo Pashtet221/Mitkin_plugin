@@ -306,7 +306,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-offer { margin: 0; padding: 10px 0; border-top: 1px solid var(--ml-border); font-size: clamp(17px, 2vw, 22px); }
 .ml-row {
     display: grid;
-    grid-template-columns: 24px clamp(50px, 8vw, 98px) minmax(90px, 1fr) minmax(0, 1.9fr);
+    grid-template-columns: 24px clamp(56px, 6vw, 82px) minmax(0, 1fr);
     align-items: center;
     gap: clamp(8px, 1.25vw, 17px);
     padding: 12px 0;
@@ -314,20 +314,23 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 }
 .ml-dialog .ml-row > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #eee9df; mix-blend-mode: multiply; }
 .ml-row input.ml-select { appearance: auto; margin: 0; width: 21px; height: 21px; accent-color: var(--ml-olive); cursor: pointer; }
-.ml-product { display: grid; gap: 3px; overflow-wrap: anywhere; line-height: 1.22; font-size: clamp(16px, 1.8vw, 21px); }
+.ml-product { display: grid; gap: 3px; overflow-wrap: anywhere; line-height: 1.25; font-size: clamp(15px, 1.4vw, 18px); }
+.ml-dialog .ml-product > strong { font-weight: 500; }
 .ml-line-price { font-weight: 600; }
-.ml-dialog .ml-size { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ml-dialog .ml-size { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; min-width: 0; }
 .ml-size-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px; color: var(--ml-muted); font-size: 15px; }
 .ml-dialog .ml-size-chart { color: inherit; text-decoration: underline; }
-.ml-sizes { display: flex; flex-wrap: wrap; gap: 5px; }
+.ml-sizes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .ml-size-option { position: relative; min-width: 0; max-width: 100%; }
 .ml-size-option > span {
     display: grid;
     place-items: center;
     overflow-wrap: anywhere;
-    min-width: 38px;
+    min-width: 0;
     min-height: 38px;
-    padding: 4px 8px;
+    padding: 4px 2px;
+    font-size: clamp(12px, 1.2vw, 14px);
+    text-align: center;
     border: 1px solid #c9c2b6;
     border-radius: 8px;
     color: var(--ml-ink);
@@ -354,7 +357,6 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
     .ml-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ml-row { grid-template-columns: 24px 56px minmax(0, 1fr); }
-    .ml-row .ml-size { grid-column: 3; }
 }
 @media (max-width: 680px) {
     .ml-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
