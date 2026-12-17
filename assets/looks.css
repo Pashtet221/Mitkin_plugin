@@ -204,12 +204,12 @@
     flex-wrap: wrap;
     min-width: 0;
     column-gap: clamp(6px, 1.5vw, 18px);
-    color: #565c60;
-    font: 400 clamp(15px, 1.95vw, 29px)/1.15 Georgia, 'Times New Roman', serif;
+    color: #212529;
+    font: 700 16px/1.2 Georgia, 'Times New Roman', serif;
 }
 .ml-looks .ml-card-price :is(strong, del, .amount) { font: inherit; color: inherit; }
 .ml-card-price :is(strong, del) { white-space: nowrap; }
-.ml-looks .ml-card-price del { color: #6d7174; }
+.ml-looks .ml-card-price del { color: #6d7174; font-weight: 400; }
 .ml-looks button.ml-button {
     width: 100%;
     min-height: 43px;
