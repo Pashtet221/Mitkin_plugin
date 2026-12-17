@@ -262,6 +262,23 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 $body.trigger('update_checkout');
             } else {
                 $body.trigger('added_to_cart', [result.fragments, result.cart_hash, jQuery(add)]);
+                const drawer = document.querySelector('.cart-widget-side');
+                if (drawer && !drawer.classList.contains('wd-opened')) {
+                    // Give WoodMart's added_to_cart handler time to open its own drawer.
+                    const observer = new MutationObserver(() => {
+                        if (drawer.classList.contains('wd-opened')) {
+                            window.clearTimeout(fallback);
+                            observer.disconnect();
+                        }
+                    });
+                    const fallback = window.setTimeout(() => {
+                        observer.disconnect();
+                        if (!document.querySelector('.cart-widget-side.wd-opened')) {
+                            $body.trigger('wdOpenWidgetCart');
+                        }
+                    }, 600);
+                    observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+                }
             }
         });
     });
