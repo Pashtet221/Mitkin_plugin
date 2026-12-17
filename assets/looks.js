@@ -263,21 +263,34 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             } else {
                 $body.trigger('added_to_cart', [result.fragments, result.cart_hash, jQuery(add)]);
                 const drawer = document.querySelector('.cart-widget-side');
-                if (drawer && !drawer.classList.contains('wd-opened')) {
-                    // Give WoodMart's added_to_cart handler time to open its own drawer.
+                const overlay = document.querySelector('.wd-close-side');
+                const isSidePanelOpen = () => document.querySelector(
+                    '.cart-widget-side.wd-opened, .wd-close-side.wd-close-side-opened'
+                );
+                if ((drawer || overlay) && !isSidePanelOpen()) {
+                    // Let the theme finish handling added_to_cart before using its header control.
                     const observer = new MutationObserver(() => {
-                        if (drawer.classList.contains('wd-opened')) {
+                        if (isSidePanelOpen()) {
                             window.clearTimeout(fallback);
                             observer.disconnect();
                         }
                     });
                     const fallback = window.setTimeout(() => {
                         observer.disconnect();
-                        if (!document.querySelector('.cart-widget-side.wd-opened')) {
+                        if (isSidePanelOpen()) return;
+                        const opener = [...document.querySelectorAll(
+                            '.wd-header-cart a, .wd-header-cart button, .cart-widget-opener a, a.cart-widget-opener, button.cart-widget-opener'
+                        )].find((element) => element.getClientRects().length > 0);
+                        if (opener) {
+                            opener.addEventListener('click', (event) => event.preventDefault(), { once: true });
+                            opener.click();
+                        } else {
                             $body.trigger('wdOpenWidgetCart');
                         }
                     }, 600);
-                    observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+                    [drawer, overlay].filter(Boolean).forEach((element) => {
+                        observer.observe(element, { attributes: true, attributeFilter: ['class'] });
+                    });
                 }
             }
         });
