@@ -79,7 +79,7 @@ function mitkin_looks_add_to_cart() {
     }
 
     $cart->calculate_totals();
-    wp_send_json_success(['cart' => wc_get_cart_url()]);
+    WC_AJAX::get_refreshed_fragments();
 }
 
 function mitkin_looks_cart_groups($cart) {

@@ -130,13 +130,13 @@ function mitkin_looks_count($count) {
 
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.28');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.24', true);
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.29', true);
 });
 
 function mitkin_looks_store_attributes() {
     ?>
     data-endpoint="<?php echo esc_url(WC_AJAX::get_endpoint('mitkin_add_look')); ?>"
-        data-cart="<?php echo esc_url(wc_get_cart_url()); ?>"
+        data-cart-context="<?php echo is_cart() ? 'cart' : (is_checkout() ? 'checkout' : 'shop'); ?>"
         data-money="<?php echo esc_attr(wp_json_encode([
             'format' => get_woocommerce_price_format(), 'symbol' => get_woocommerce_currency_symbol(),
             'decimals' => wc_get_price_decimals(), 'decimal' => wc_get_price_decimal_separator(),

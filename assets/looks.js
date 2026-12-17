@@ -224,6 +224,7 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 if (row.querySelector('.ml-choice')) checkbox.disabled = true;
             });
             update();
+            let result;
             try {
                 const response = await fetch(section.dataset.endpoint, {
                     method: 'POST',
@@ -234,22 +235,33 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                         selection: JSON.stringify(selection)
                     })
                 });
-                const result = await response.json();
-                if (!result.success) {
-                    throw new Error(result.data?.message || 'Не удалось добавить образ.');
+                result = await response.json();
+                if (!response.ok || !result?.fragments || typeof result.cart_hash !== 'string') {
+                    throw new Error(result?.data?.message || 'Не удалось добавить образ.');
                 }
-                window.location.assign(section.dataset.cart);
             } catch (error) {
                 message.textContent = error instanceof SyntaxError || error instanceof TypeError
                     ? 'Не удалось получить ответ. Откройте корзину, чтобы проверить, добавился ли образ.'
                     : error.message;
                 message.hidden = false;
+                return;
+            } finally {
                 pending = false;
                 add.textContent = 'Добавить в корзину';
                 rows.forEach((row) => {
                     if (row.querySelector('.ml-choice')) row.querySelector('.ml-select').disabled = false;
                 });
                 update();
+            }
+
+            dialog.close();
+            const $body = jQuery(document.body);
+            if (section.dataset.cartContext === 'cart') {
+                $body.trigger('wc_update_cart');
+            } else if (section.dataset.cartContext === 'checkout') {
+                $body.trigger('update_checkout');
+            } else {
+                $body.trigger('added_to_cart', [result.fragments, result.cart_hash, jQuery(add)]);
             }
         });
     });
