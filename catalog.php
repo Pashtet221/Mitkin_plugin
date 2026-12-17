@@ -217,7 +217,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     <article class="ml-card">
         <div class="ml-card-body">
             <div class="ml-card-heading">
-                <h3><?php echo esc_html($title); ?></h3>
+                <h3 class="elementor-heading-title elementor-size-default"><?php echo esc_html($title); ?></h3>
                 <p class="ml-caption">
                     <?php echo esc_html(mitkin_looks_count(count($rows))); ?>
                     <?php if ($complete) : ?> · −7%<?php endif; ?>
