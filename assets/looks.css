@@ -37,6 +37,7 @@
     margin: 0 0 24px;
 }
 .ml-intro h2 { font-size: clamp(32px, 4vw, 52px); }
+.ml-intro p { margin: 8px 0 0; font-size: clamp(16px, 2vw, 20px); font-style: italic; }
 .ml-looks .ml-intro .ml-all {
     display: inline-flex;
     align-items: center;
@@ -302,6 +303,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     padding: 0;
 }
 .ml-discount { color: var(--ml-olive); }
+.ml-offer { margin: 0; padding: 10px 0; border-top: 1px solid var(--ml-border); font-size: clamp(17px, 2vw, 22px); }
 .ml-row {
     display: grid;
     grid-template-columns: 24px clamp(56px, 6vw, 82px) minmax(0, 1fr);
@@ -357,12 +359,6 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-row { grid-template-columns: 24px 56px minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-    .ml-looks .ml-intro h2 {
-        font-size: clamp(18px, 5.4vw, 24px) !important;
-        line-height: 1.15 !important;
-        white-space: nowrap;
-        margin: 0 !important;
-    }
     .ml-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .ml-dialog-layout.ml-has-photo { display: block; }
     .ml-dialog .ml-look-photo {
