@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.26');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.27');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), [], '1.0.24', true);
 });
 
@@ -162,7 +162,7 @@ add_shortcode('mitkin_looks', static function ($attributes) {
         <?php if ($attributes['heading'] !== 'no' || $all_url) : ?>
             <header class="ml-intro">
                 <?php if ($attributes['heading'] !== 'no') : ?>
-                    <div><h2>Готовые образы</h2><p>Скидка 7% при покупке всех вещей из готового образа.</p></div>
+                    <h2>Готовые образы</h2>
                 <?php endif; ?>
                 <?php if ($all_url) : ?>
                     <a class="ml-button ml-all" href="<?php echo $all_url; ?>">Смотреть все образы <span aria-hidden="true">→</span></a>
@@ -276,7 +276,6 @@ function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $siz
             <form class="ml-form" data-complete="<?php echo $complete ? '1' : '0'; ?>">
                 <h2 id="<?php echo esc_attr($dialog . '-title'); ?>"><?php echo esc_html($title); ?></h2>
                 <p class="ml-subtitle">Соберите образ и выберите размеры</p>
-                <?php if ($complete) : ?><p class="ml-offer"><strong>Выгода 7%</strong> <em>при покупке полного образа</em></p><?php endif; ?>
                 <input type="hidden" name="look" value="<?php echo esc_attr($look->ID); ?>">
                 <?php foreach ($rows as [$product, $choices]) {
                     mitkin_looks_render_row($product, $choices, $dialog, $size_chart_url);
