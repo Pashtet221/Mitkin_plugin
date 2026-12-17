@@ -84,14 +84,14 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: clamp(14px, 2.5vw, 28px);
+    margin-bottom: clamp(10px, 1.8vw, 20px);
 }
 .ml-looks .ml-card h3 { font-size: clamp(20px, 2.2vw, 34px); overflow-wrap: anywhere; }
 .ml-looks .ml-card-heading > .ml-caption {
     flex-shrink: 0;
     margin: 0;
     color: #41474a;
-    font: italic 400 clamp(14px, 1.65vw, 25px)/1.2 Georgia, 'Times New Roman', serif;
+    font: normal 400 clamp(14px, 1.65vw, 25px)/1.2 Georgia, 'Times New Roman', serif;
 }
 .ml-looks .ml-card .ml-card-media {
     display: grid;

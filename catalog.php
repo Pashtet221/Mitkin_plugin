@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.28');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.29');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.31', true);
 });
 
@@ -220,7 +220,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                 <h3 class="elementor-heading-title elementor-size-default"><?php echo esc_html($title); ?></h3>
                 <p class="ml-caption">
                     <?php echo esc_html(mitkin_looks_count(count($rows))); ?>
-                    <?php if ($complete) : ?> · −7%<?php endif; ?>
+                    <?php if ($complete) : ?> −7%<?php endif; ?>
                 </p>
             </div>
             <div class="ml-card-media">
