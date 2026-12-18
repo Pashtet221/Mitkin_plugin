@@ -408,6 +408,15 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         object-fit: contain !important;
         object-position: center;
     }
+    .ml-dialog .ml-look-photo :is(button:not(.ml-photo-dot), .ml-photo-nav, .ml-dialog-prev, .ml-dialog-next, .swiper-button-prev, .swiper-button-next, .wd-btn-arrow) {
+        display: none !important;
+    }
+    .ml-dialog .ml-look-photo::before,
+    .ml-dialog .ml-look-photo::after,
+    .ml-dialog .ml-dialog-slide::before,
+    .ml-dialog .ml-dialog-slide::after {
+        content: none !important;
+    }
     .ml-dialog-gallery-controls {
         display: flex;
         flex-wrap: wrap;
