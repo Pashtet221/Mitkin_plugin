@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.30');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.31');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.31', true);
 });
 
@@ -216,13 +216,10 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     ?>
     <article class="ml-card">
         <div class="ml-card-body">
-            <div class="ml-card-heading">
-                <h3 class="elementor-heading-title elementor-size-default"><?php echo esc_html($title); ?></h3>
-                <p class="ml-caption">
-                    <?php echo esc_html(mitkin_looks_count(count($rows))); ?>
-                    <?php if ($complete) : ?> −7%<?php endif; ?>
-                </p>
-            </div>
+            <p class="ml-caption">
+                <?php echo esc_html(mitkin_looks_count(count($rows))); ?>
+                <?php if ($complete) : ?> · −7%<?php endif; ?>
+            </p>
             <div class="ml-card-media">
                 <?php mitkin_looks_render_cover($look, $rows); ?>
                 <ul class="ml-thumbs">
@@ -234,11 +231,21 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                 </ul>
             </div>
             <div class="ml-card-footer">
-                <div class="ml-card-price">
-                    <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
-                    <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
+                <div class="ml-card-details">
+                    <h3 class="elementor-heading-title elementor-size-default"><?php echo esc_html($title); ?></h3>
+                    <div class="ml-card-price">
+                        <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
+                        <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
+                    </div>
                 </div>
-                <button class="ml-button ml-open" type="button" aria-haspopup="dialog" aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>><span class="ml-open-label">Выбрать размеры</span></button>
+                <button class="ml-button ml-open" type="button" aria-label="Выбрать размеры" aria-haspopup="dialog"
+                    aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 8h14l2 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1L5 8Z"/>
+                        <path d="M8 11V6a4 4 0 0 1 8 0v5"/>
+                    </svg>
+                </button>
             </div>
         </div>
         <?php mitkin_looks_render_dialog($look, $rows, $complete, $dialog, $size_chart_url); ?>

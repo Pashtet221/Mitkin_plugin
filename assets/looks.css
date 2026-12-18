@@ -79,19 +79,16 @@
     background: transparent !important;
 }
 .ml-card-body { display: flex; flex-direction: column; height: 100%; }
-.ml-card-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: clamp(10px, 1.8vw, 20px);
+.ml-looks .ml-card h3 {
+    font-size: clamp(20px, 2.2vw, 34px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
-.ml-looks .ml-card h3 { font-size: clamp(20px, 2.2vw, 34px); overflow-wrap: anywhere; }
-.ml-looks .ml-card-heading > .ml-caption {
-    flex-shrink: 0;
-    margin: 0;
+.ml-looks .ml-card-body > .ml-caption {
+    margin: 0 0 clamp(10px, 1.8vw, 20px);
     color: #41474a;
-    font: normal 400 clamp(14px, 1.65vw, 25px)/1.2 Georgia, 'Times New Roman', serif;
+    text-align: end;
+    font: italic 400 clamp(14px, 1.65vw, 25px)/1.2 Georgia, 'Times New Roman', serif;
 }
 .ml-looks .ml-card .ml-card-media {
     display: grid;
@@ -192,12 +189,14 @@
 }
 .ml-card-footer {
     display: flex;
-    align-items: center;
+    align-items: end;
     justify-content: space-between;
     gap: 8px;
     margin-top: auto;
     padding-top: clamp(12px, 2vw, 24px);
 }
+.ml-card-details { min-width: 0; }
+.ml-card-details .ml-card-price { margin-top: 8px; }
 .ml-card-price {
     display: flex;
     align-items: baseline;
@@ -224,34 +223,23 @@
 }
 .ml-looks button.ml-button:hover { background: var(--ml-olive-dark); }
 .ml-looks button.ml-button:disabled { opacity: .55; cursor: default; }
-.ml-looks .ml-card-footer .ml-open {
-    display: inline-block;
-    flex: 0 0 auto;
-    width: auto;
-    max-width: 50%;
+.ml-looks .ml-card-footer button.ml-open {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 44px;
     padding: 0;
     border: 0;
     background: transparent !important;
     box-shadow: none;
-    text-align: start;
-    font: 400 clamp(14px, 1.8vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
+    color: #212529 !important;
 }
-.ml-looks:not(.ml-looks-home) .ml-card-footer button.ml-open {
-    max-width: none;
-    font-size: 14px !important;
-    white-space: nowrap;
-}
-.ml-looks .ml-card-footer button.ml-open {
-    color: #000 !important;
-    -webkit-text-fill-color: currentColor !important;
-    text-decoration: none !important;
-}
-.ml-looks .ml-card-footer button.ml-open > .ml-open-label {
-    display: inline-block;
-    padding-bottom: .12em;
-    border-bottom: 1px solid currentColor !important;
-    color: inherit !important;
-    -webkit-text-fill-color: currentColor !important;
+.ml-looks .ml-card-footer .ml-open svg {
+    display: block;
+    width: 27px;
+    height: 27px;
+    color: inherit;
 }
 .ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
     color: #4b5526 !important;
