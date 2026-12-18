@@ -115,25 +115,53 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                     showPhoto(Number(button.dataset.mlPhotoIndex));
                 });
             });
-            gallery.addEventListener('pointerdown', (event) => {
-                if (!mobile.matches || event.pointerType !== 'touch' || !event.isPrimary
-                    || controls.contains(event.target)) return;
-                start = {id: event.pointerId, x: event.clientX, y: event.clientY};
-            });
-            gallery.addEventListener('pointercancel', () => { start = null; });
-            gallery.addEventListener('pointerup', (event) => {
-                if (!start || start.id !== event.pointerId) return;
-                const dx = event.clientX - start.x;
-                const dy = event.clientY - start.y;
+            const finishSwipe = (point) => {
+                if (!start) return;
+                const origin = start;
                 start = null;
-                if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                if (!point) return;
+                const dx = point.clientX - origin.x;
+                const dy = point.clientY - origin.y;
+                if (Math.abs(dx) >= 30 && Math.abs(dx) > Math.abs(dy) * 1.25) {
                     showPhoto(current + (dx < 0 ? 1 : -1));
                 }
-            });
-            mobile.addEventListener('change', () => {
-                start = null;
+            };
+            const cancelSwipe = () => { start = null; };
+
+            if ('ontouchstart' in window) {
+                // Touch events continue to report the gesture on mobile browsers that cancel its pointer stream.
+                gallery.addEventListener('touchstart', (event) => {
+                    cancelSwipe();
+                    if (event.touches.length !== 1 || controls.contains(event.target)) return;
+                    const touch = event.touches[0];
+                    start = {id: touch.identifier, x: touch.clientX, y: touch.clientY};
+                }, { passive: true });
+                gallery.addEventListener('touchend', (event) => {
+                    if (!start) return;
+                    const touch = Array.from(event.changedTouches).find((point) => point.identifier === start.id);
+                    finishSwipe(touch);
+                }, { passive: true });
+                gallery.addEventListener('touchcancel', cancelSwipe, { passive: true });
+            } else {
+                gallery.addEventListener('pointerdown', (event) => {
+                    if (event.pointerType !== 'touch' || !event.isPrimary || controls.contains(event.target)) return;
+                    start = {id: event.pointerId, x: event.clientX, y: event.clientY};
+                });
+                gallery.addEventListener('pointerup', (event) => {
+                    if (start?.id === event.pointerId) finishSwipe(event);
+                });
+                gallery.addEventListener('pointercancel', cancelSwipe);
+            }
+
+            const resetForDesktop = () => {
+                cancelSwipe();
                 if (!mobile.matches) showPhoto(0);
-            });
+            };
+            if (mobile.addEventListener) {
+                mobile.addEventListener('change', resetForDesktop);
+            } else if (mobile.addListener) {
+                mobile.addListener(resetForDesktop);
+            }
             controls.hidden = false;
         }
         const form = dialog.querySelector('form');

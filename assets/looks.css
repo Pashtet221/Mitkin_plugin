@@ -352,6 +352,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-dialog .ml-look-photo {
         height: min(112vw, 55vh);
         height: min(112vw, 55svh);
+        touch-action: pan-y;
         touch-action: pan-y pinch-zoom;
     }
     .ml-dialog .ml-look-photo .ml-dialog-slide > img {
