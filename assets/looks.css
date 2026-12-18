@@ -260,6 +260,38 @@
 .ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
     color: #4b5526 !important;
 }
+.ml-cover-action { display: none; }
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+    .ml-looks .ml-card-footer button.ml-open { display: none; }
+    .ml-cover-action {
+        display: block;
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 2;
+        padding: 8px;
+        background: #fff;
+        opacity: 0;
+        transform: translateY(8px);
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .ml-looks .ml-cover-action button.ml-open {
+        background: #303438;
+        color: #fff;
+    }
+    .ml-cover:is(:hover, :focus-within) .ml-cover-action {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+    .ml-cover:has(.ml-cover-action) .ml-cover-dots { transition: transform 180ms ease; }
+    .ml-cover:has(.ml-cover-action):is(:hover, :focus-within) .ml-cover-dots {
+        transform: translateY(-59px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .ml-cover-action, .ml-cover:has(.ml-cover-action) .ml-cover-dots { transition: none; }
+    }
+}
 html:has(.ml-dialog[open]) { overflow: hidden; }
 .ml-dialog {
     inset: 0;

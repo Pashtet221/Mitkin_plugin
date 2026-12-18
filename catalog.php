@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.34');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.35');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.33', true);
 });
 
@@ -222,7 +222,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
                 <?php if ($complete) : ?> · −7%<?php endif; ?>
             </p>
             <div class="ml-card-media">
-                <?php mitkin_looks_render_cover($look, $rows); ?>
+                <?php mitkin_looks_render_cover($look, $rows, $dialog, $unavailable); ?>
                 <ul class="ml-thumbs">
                     <?php foreach ($rows as [$product]) : ?>
                         <li><?php echo $product->get_image('full', ['sizes' => '(max-width: 680px) 44vw, (max-width: 900px) 22vw, 15vw']); ?>
@@ -328,7 +328,7 @@ function mitkin_looks_gallery_images(array $image_ids, $sizes) {
     return $slides;
 }
 
-function mitkin_looks_render_cover($look, array $rows) {
+function mitkin_looks_render_cover($look, array $rows, $dialog, $unavailable) {
     $slides = mitkin_looks_gallery_images(mitkin_looks_image_ids($look, $rows), '(max-width: 680px) 56vw, (max-width: 900px) 28vw, 19vw');
     if (!$slides) {
         $slides[] = wc_placeholder_img('woocommerce_single');
@@ -348,6 +348,12 @@ function mitkin_looks_render_cover($look, array $rows) {
                         aria-label="<?php echo esc_attr(sprintf('Фото %d из %d', $index + 1, $count)); ?>"
                         <?php if ($index === 0) : ?>aria-current="true"<?php endif; ?>></button>
                 <?php endfor; ?>
+            </div>
+        <?php endif; ?>
+        <?php if (!$unavailable) : ?>
+            <div class="ml-cover-action">
+                <button class="ml-button ml-open" type="button" aria-haspopup="dialog"
+                    aria-controls="<?php echo esc_attr($dialog); ?>">Выбрать размеры</button>
             </div>
         <?php endif; ?>
     </div>
