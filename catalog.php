@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.32');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.32', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.33');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.33', true);
 });
 
 function mitkin_looks_store_attributes() {
@@ -213,6 +213,7 @@ function mitkin_looks_render($look, $size_chart_url = '') {
     }
     $title = get_the_title($look);
     $dialog = wp_unique_id('mitkin-look-');
+    $unavailable = !$base && !array_filter(array_column($rows, 1));
     ?>
     <article class="ml-card">
         <div class="ml-card-body">
@@ -232,18 +233,21 @@ function mitkin_looks_render($look, $size_chart_url = '') {
             </div>
             <div class="ml-card-footer">
                 <div class="ml-card-details">
-                    <h3 class="elementor-heading-title elementor-size-default"><?php echo esc_html($title); ?></h3>
+                    <h3 class="elementor-heading-title elementor-size-default">
+                        <button class="ml-look-title-button" type="button" aria-haspopup="dialog"
+                            aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled($unavailable); ?>><?php echo esc_html($title); ?></button>
+                    </h3>
                     <div class="ml-card-price">
                         <strong><?php echo wp_kses_post(wc_price($complete ? $sale : $base)); ?></strong>
                         <?php if ($complete) : ?><del><?php echo wp_kses_post(wc_price($base)); ?></del><?php endif; ?>
                     </div>
                 </div>
                 <button class="ml-button ml-open" type="button" aria-label="Выбрать размеры" aria-haspopup="dialog"
-                    aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled(!$base && !array_filter(array_column($rows, 1))); ?>>
+                    aria-controls="<?php echo esc_attr($dialog); ?>" <?php disabled($unavailable); ?>>
                     <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 8h14l2 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1L5 8Z"/>
-                        <path d="M8 11V6a4 4 0 0 1 8 0v5"/>
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter">
+                        <path d="M3.75 8.5h16.5l1 14h-18.5l1-14Z"/>
+                        <path d="M8.25 10V6a3.75 3.75 0 0 1 7.5 0v4"/>
                     </svg>
                 </button>
             </div>

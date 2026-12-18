@@ -165,7 +165,8 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             controls.hidden = false;
         }
         const form = dialog.querySelector('form');
-        const open = card.querySelector('.ml-open');
+        const triggers = card.querySelectorAll('.ml-open, .ml-look-title-button');
+        let activeTrigger;
         const add = form.querySelector('.ml-add');
         const message = form.querySelector('.ml-error');
         const rows = [...form.querySelectorAll('.ml-row')];
@@ -208,10 +209,13 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             return { selection, missing };
         }
 
-        open.addEventListener('click', () => {
-            dialog.showModal();
-            dialog.querySelector('.ml-close').focus();
-            update();
+        triggers.forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                activeTrigger = trigger;
+                dialog.showModal();
+                dialog.querySelector('.ml-close').focus();
+                update();
+            });
         });
         dialog.querySelector('.ml-close').addEventListener('click', () => {
             if (!pending) dialog.close();
@@ -223,7 +227,7 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             if (pending) event.preventDefault();
         });
         dialog.addEventListener('close', () => {
-            open.focus();
+            activeTrigger?.focus();
             message.hidden = true;
         });
         form.addEventListener('change', () => {

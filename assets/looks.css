@@ -79,11 +79,28 @@
     background: transparent !important;
 }
 .ml-card-body { display: flex; flex-direction: column; height: 100%; }
-.ml-looks .ml-card h3 {
-    font-size: clamp(20px, 2.2vw, 34px);
-    font-weight: 700;
+.ml-looks .ml-card-details h3 {
+    font: 600 21px/1.2 "Times New Roman", serif !important;
+    margin: 12px 0 6px !important;
+    color: #222428 !important;
     overflow-wrap: anywhere;
 }
+.ml-looks .ml-card-details .ml-look-title-button {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-height: 0;
+    background: transparent !important;
+    box-shadow: none;
+    color: inherit !important;
+    font: inherit !important;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    overflow-wrap: inherit;
+    cursor: pointer;
+}
+.ml-looks .ml-card-details .ml-look-title-button:disabled { cursor: default; }
 .ml-looks .ml-card-body > .ml-caption {
     margin: 0 0 clamp(10px, 1.8vw, 20px);
     color: #41474a;
@@ -196,7 +213,6 @@
     padding-top: clamp(12px, 2vw, 24px);
 }
 .ml-card-details { min-width: 0; }
-.ml-card-details .ml-card-price { margin-top: 8px; }
 .ml-card-price {
     display: flex;
     align-items: baseline;
@@ -237,8 +253,8 @@
 }
 .ml-looks .ml-card-footer .ml-open svg {
     display: block;
-    width: 27px;
-    height: 27px;
+    width: 24px;
+    height: 24px;
     color: inherit;
 }
 .ml-looks .ml-card-footer button.ml-open:enabled:is(:hover, :focus-visible) {
