@@ -446,7 +446,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-dialog-gallery-controls,
     .ml-looks .ml-cover > .ml-card-photo-pagination {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
         position: absolute;
         inset: auto 8px 8px;
@@ -457,17 +457,19 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) {
         display: grid;
         place-items: center;
-        width: 16px;
+        flex: 0 1 auto;
+        width: 9px;
         height: 24px;
         min-width: 0;
         min-height: 0;
         border: 0;
+        margin: 0;
         padding: 0;
         background: transparent !important;
         pointer-events: auto;
         transition: width 180ms ease;
     }
-    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] { width: 42px; }
+    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] { width: 26px; }
     :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)::before,
     :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)::after { content: none !important; }
     :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) > span {
@@ -475,31 +477,11 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         width: 4px;
         height: 4px;
         border-radius: 999px;
-        background: #fff;
-        box-shadow: 0 1px 3px #0008;
-        transition: width 180ms ease;
-    }
-    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] > span { width: 36px; }
-    .ml-looks .ml-cover > .ml-card-photo-pagination {
-        flex-wrap: nowrap;
-    }
-    .ml-looks .ml-cover .ml-card-photo-pagination > .ml-card-photo-dot {
-        flex: 0 1 auto;
-        width: 9px;
-        margin: 0;
-    }
-    .ml-looks .ml-cover .ml-card-photo-pagination > .ml-card-photo-dot[aria-current="true"] {
-        width: 26px;
-    }
-    .ml-looks .ml-cover .ml-card-photo-dot > span {
         max-width: 100%;
         background: #777;
-        box-shadow: none;
+        transition: width 180ms ease;
     }
-    .ml-looks .ml-cover .ml-card-photo-dot[aria-current="true"] > span {
-        width: 20px;
-        background: #303438;
-    }
+    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] > span { width: 20px; background: #303438; }
     @media (prefers-reduced-motion: reduce) {
         :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot),
         :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) > span { transition: none; }
