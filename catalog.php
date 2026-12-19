@@ -129,7 +129,7 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.37');
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.38');
     wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.34', true);
 });
 
@@ -346,7 +346,7 @@ function mitkin_looks_render_cover($look, array $rows, $dialog, $unavailable) {
                 <?php for ($index = 0; $index < $count; $index++) : ?>
                     <button type="button" class="ml-cover-dot"
                         aria-label="<?php echo esc_attr(sprintf('Фото %d из %d', $index + 1, $count)); ?>"
-                        <?php if ($index === 0) : ?>aria-current="true"<?php endif; ?>></button>
+                        <?php if ($index === 0) : ?>aria-current="true"<?php endif; ?>><span aria-hidden="true"></span></button>
                 <?php endfor; ?>
             </div>
         <?php endif; ?>
