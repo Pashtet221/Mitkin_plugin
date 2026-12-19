@@ -1,3 +1,46 @@
+const mitkinLooksEnableSwipe = (gallery, onSwipe, controls) => {
+    let start;
+    const finishSwipe = (point) => {
+        if (!start) return;
+        const origin = start;
+        start = null;
+        if (!point) return;
+        const dx = point.clientX - origin.x;
+        const dy = point.clientY - origin.y;
+        if (Math.abs(dx) >= 30 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            onSwipe(dx < 0 ? 1 : -1);
+        }
+    };
+    const cancelSwipe = () => { start = null; };
+
+    if ('ontouchstart' in window) {
+        // Touch events continue to report the gesture on mobile browsers that cancel its pointer stream.
+        gallery.addEventListener('touchstart', (event) => {
+            cancelSwipe();
+            if (event.touches.length !== 1 || controls?.contains(event.target)) return;
+            const touch = event.touches[0];
+            start = {id: touch.identifier, x: touch.clientX, y: touch.clientY};
+        }, { passive: true });
+        gallery.addEventListener('touchend', (event) => {
+            if (!start) return;
+            const touch = Array.from(event.changedTouches).find((point) => point.identifier === start.id);
+            finishSwipe(touch);
+        }, { passive: true });
+        gallery.addEventListener('touchcancel', cancelSwipe, { passive: true });
+    } else {
+        gallery.addEventListener('pointerdown', (event) => {
+            if (event.pointerType !== 'touch' || !event.isPrimary || controls?.contains(event.target)) return;
+            start = {id: event.pointerId, x: event.clientX, y: event.clientY};
+        });
+        gallery.addEventListener('pointerup', (event) => {
+            if (start?.id === event.pointerId) finishSwipe(event);
+        });
+        gallery.addEventListener('pointercancel', cancelSwipe);
+    }
+
+    return cancelSwipe;
+};
+
 document.querySelectorAll('.ml-looks').forEach((section) => {
     if (section.classList.contains('ml-looks-home')) {
         const desktop = window.matchMedia('(min-width: 901px)');
@@ -77,15 +120,21 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
         if (pagination) {
             const dots = [...pagination.querySelectorAll('.ml-cover-dot')];
             let current = 0;
+            const showSlide = (index) => {
+                if (index === current) return;
+                slides[current].hidden = true;
+                dots[current].removeAttribute('aria-current');
+                slides[index].hidden = false;
+                dots[index].setAttribute('aria-current', 'true');
+                current = index;
+            };
             dots.forEach((dot, index) => {
-                dot.addEventListener('click', () => {
-                    if (index === current) return;
-                    slides[current].hidden = true;
-                    dots[current].removeAttribute('aria-current');
-                    slides[index].hidden = false;
-                    dot.setAttribute('aria-current', 'true');
-                    current = index;
-                });
+                dot.addEventListener('click', () => showSlide(index));
+            });
+
+            const mobile = window.matchMedia('(max-width: 680px)');
+            mitkinLooksEnableSwipe(card.querySelector('.ml-cover-image'), (direction) => {
+                if (mobile.matches) showSlide((current + direction + slides.length) % slides.length);
             });
             pagination.hidden = false;
         }
@@ -98,7 +147,6 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
             const dots = [...controls.querySelectorAll('.ml-photo-dot')];
             const mobile = window.matchMedia('(max-width: 680px)');
             let current = 0;
-            let start;
 
             const showPhoto = (index) => {
                 const next = (index + photos.length) % photos.length;
@@ -115,43 +163,9 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                     showPhoto(Number(button.dataset.mlPhotoIndex));
                 });
             });
-            const finishSwipe = (point) => {
-                if (!start) return;
-                const origin = start;
-                start = null;
-                if (!point) return;
-                const dx = point.clientX - origin.x;
-                const dy = point.clientY - origin.y;
-                if (Math.abs(dx) >= 30 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-                    showPhoto(current + (dx < 0 ? 1 : -1));
-                }
-            };
-            const cancelSwipe = () => { start = null; };
-
-            if ('ontouchstart' in window) {
-                // Touch events continue to report the gesture on mobile browsers that cancel its pointer stream.
-                gallery.addEventListener('touchstart', (event) => {
-                    cancelSwipe();
-                    if (event.touches.length !== 1 || controls.contains(event.target)) return;
-                    const touch = event.touches[0];
-                    start = {id: touch.identifier, x: touch.clientX, y: touch.clientY};
-                }, { passive: true });
-                gallery.addEventListener('touchend', (event) => {
-                    if (!start) return;
-                    const touch = Array.from(event.changedTouches).find((point) => point.identifier === start.id);
-                    finishSwipe(touch);
-                }, { passive: true });
-                gallery.addEventListener('touchcancel', cancelSwipe, { passive: true });
-            } else {
-                gallery.addEventListener('pointerdown', (event) => {
-                    if (event.pointerType !== 'touch' || !event.isPrimary || controls.contains(event.target)) return;
-                    start = {id: event.pointerId, x: event.clientX, y: event.clientY};
-                });
-                gallery.addEventListener('pointerup', (event) => {
-                    if (start?.id === event.pointerId) finishSwipe(event);
-                });
-                gallery.addEventListener('pointercancel', cancelSwipe);
-            }
+            const cancelSwipe = mitkinLooksEnableSwipe(gallery, (direction) => {
+                showPhoto(current + direction);
+            }, controls);
 
             const resetForDesktop = () => {
                 cancelSwipe();

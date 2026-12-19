@@ -395,6 +395,10 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-row { grid-template-columns: 24px 56px minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
+    .ml-cover .ml-cover-image {
+        touch-action: pan-y;
+        touch-action: pan-y pinch-zoom;
+    }
     .ml-looks .ml-card-details h3 { font-size: 18px !important; }
     .ml-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .ml-dialog-layout.ml-has-photo { display: block; }
