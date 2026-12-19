@@ -116,9 +116,9 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
 
     section.querySelectorAll('.ml-card').forEach((card) => {
         const slides = [...card.querySelectorAll('.ml-slide')];
-        const pagination = card.querySelector('.ml-cover-dots');
+        const pagination = card.querySelector('.ml-card-photo-pagination');
         if (pagination) {
-            const dots = [...pagination.querySelectorAll('.ml-cover-dot')];
+            const dots = [...pagination.querySelectorAll('.ml-card-photo-dot')];
             let current = 0;
             const showSlide = (index) => {
                 if (index === current) return;

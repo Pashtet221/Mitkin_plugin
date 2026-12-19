@@ -142,7 +142,7 @@
     object-position: center;
 }
 .ml-looks .ml-cover [hidden] { display: none !important; }
-.ml-cover-dots {
+.ml-card-photo-pagination {
     position: absolute;
     inset: auto 0 6px;
     z-index: 1;
@@ -151,7 +151,7 @@
     justify-content: center;
     padding: 3px 4px;
 }
-.ml-looks .ml-cover .ml-cover-dot {
+.ml-looks .ml-cover .ml-card-photo-dot {
     display: grid;
     place-items: center;
     width: 24px;
@@ -165,8 +165,8 @@
     color: #fff;
     cursor: pointer;
 }
-.ml-cover-dot > span { display: none; }
-.ml-cover-dot::before {
+.ml-card-photo-dot > span { display: none; }
+.ml-card-photo-dot::before {
     content: '';
     width: 8px;
     height: 8px;
@@ -174,7 +174,7 @@
     border-radius: 50%;
     box-shadow: 0 0 0 1px #242019, inset 0 0 0 1px #242019;
 }
-.ml-cover-dot[aria-current="true"]::before, .ml-cover-dot:hover::before { background: currentColor; }
+.ml-card-photo-dot[aria-current="true"]::before, .ml-card-photo-dot:hover::before { background: currentColor; }
 .ml-thumbs {
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
@@ -285,12 +285,12 @@
         transform: none;
         pointer-events: auto;
     }
-    .ml-cover:has(.ml-cover-action) .ml-cover-dots { transition: transform 180ms ease; }
-    .ml-cover:has(.ml-cover-action):is(:hover, :focus-within) .ml-cover-dots {
+    .ml-cover:has(.ml-cover-action) .ml-card-photo-pagination { transition: transform 180ms ease; }
+    .ml-cover:has(.ml-cover-action):is(:hover, :focus-within) .ml-card-photo-pagination {
         transform: translateY(-59px);
     }
     @media (prefers-reduced-motion: reduce) {
-        .ml-cover-action, .ml-cover:has(.ml-cover-action) .ml-cover-dots { transition: none; }
+        .ml-cover-action, .ml-cover:has(.ml-cover-action) .ml-card-photo-pagination { transition: none; }
     }
 }
 html:has(.ml-dialog[open]) { overflow: hidden; }
@@ -396,7 +396,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-row { grid-template-columns: 24px 56px minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-    .ml-looks .ml-cover :is(button:not(.ml-cover-dot, .ml-open), .ml-cover-nav, .ml-cover-prev, .ml-cover-next, .swiper-button-prev, .swiper-button-next, .wd-btn-arrow) {
+    .ml-looks .ml-cover :is(button:not(.ml-card-photo-dot, .ml-open), .ml-cover-nav, .ml-cover-prev, .ml-cover-next, .swiper-button-prev, .swiper-button-next, .wd-btn-arrow) {
         display: none !important;
     }
     .ml-looks .ml-cover::before,
@@ -431,8 +431,20 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
     .ml-dialog .ml-dialog-slide::after {
         content: none !important;
     }
+    .ml-looks .ml-cover > .ml-card-photo-pagination:not([hidden]) {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 3;
+    }
+    .ml-looks .ml-cover .ml-card-photo-pagination > .ml-card-photo-dot {
+        display: grid !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    .ml-looks .ml-cover .ml-card-photo-dot > span { display: block !important; }
     .ml-dialog-gallery-controls,
-    .ml-looks .ml-cover > .ml-cover-dots {
+    .ml-looks .ml-cover > .ml-card-photo-pagination {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
@@ -442,7 +454,7 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         padding: 0;
         pointer-events: none;
     }
-    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot) {
+    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) {
         display: grid;
         place-items: center;
         width: 16px;
@@ -455,10 +467,10 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         pointer-events: auto;
         transition: width 180ms ease;
     }
-    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot)[aria-current="true"] { width: 42px; }
-    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot)::before,
-    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot)::after { content: none !important; }
-    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot) > span {
+    :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] { width: 42px; }
+    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)::before,
+    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)::after { content: none !important; }
+    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) > span {
         display: block;
         width: 4px;
         height: 4px;
@@ -467,10 +479,10 @@ html:has(.ml-dialog[open]) { overflow: hidden; }
         box-shadow: 0 1px 3px #0008;
         transition: width 180ms ease;
     }
-    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot)[aria-current="true"] > span { width: 36px; }
+    :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot)[aria-current="true"] > span { width: 36px; }
     @media (prefers-reduced-motion: reduce) {
-        :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot),
-        :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-cover-dot) > span { transition: none; }
+        :is(.ml-dialog .ml-dialog-gallery-controls > .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot),
+        :is(.ml-dialog .ml-photo-dot, .ml-looks .ml-cover .ml-card-photo-dot) > span { transition: none; }
     }
     .ml-has-photo .ml-close { z-index: 2; background: var(--ml-paper); border-radius: 50%; }
     .ml-form { padding: 24px 16px; }
