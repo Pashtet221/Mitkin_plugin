@@ -129,8 +129,8 @@ function mitkin_looks_count($count) {
 }
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.42');
-    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.35', true);
+    wp_enqueue_style('mitkin-looks', plugins_url('assets/looks.css', __FILE__), [], '1.0.43');
+    wp_register_script('mitkin-looks', plugins_url('assets/looks.js', __FILE__), ['wc-add-to-cart'], '1.0.36', true);
 });
 
 function mitkin_looks_store_attributes() {
@@ -273,6 +273,7 @@ function mitkin_looks_render_dialog($look, array $rows, $complete, $dialog, $siz
                         <div class="ml-dialog-slide"<?php if ($index > 0) : ?> hidden<?php endif; ?>><?php echo $image; ?></div>
                     <?php endforeach; ?>
                     <?php if (count($photos) > 1) : ?>
+                        <?php mitkin_looks_render_gallery_arrows(); ?>
                         <div class="ml-dialog-gallery-controls" role="group" aria-label="Фотографии образа" hidden>
                             <?php foreach ($photos as $index => $image) : ?>
                                 <button type="button" class="ml-photo-dot"
@@ -328,6 +329,15 @@ function mitkin_looks_gallery_images(array $image_ids, $sizes) {
     return $slides;
 }
 
+function mitkin_looks_render_gallery_arrows() {
+    ?>
+    <div class="ml-gallery-arrows" role="group" aria-label="Листать фотографии образа" hidden>
+        <button type="button" class="ml-gallery-arrow ml-gallery-prev" data-direction="-1" aria-label="Предыдущее фото"><span aria-hidden="true"></span></button>
+        <button type="button" class="ml-gallery-arrow ml-gallery-next" data-direction="1" aria-label="Следующее фото"><span aria-hidden="true"></span></button>
+    </div>
+    <?php
+}
+
 function mitkin_looks_render_cover($look, array $rows, $dialog, $unavailable) {
     $slides = mitkin_looks_gallery_images(mitkin_looks_image_ids($look, $rows), '(max-width: 680px) 56vw, (max-width: 900px) 28vw, 19vw');
     if (!$slides) {
@@ -342,6 +352,7 @@ function mitkin_looks_render_cover($look, array $rows, $dialog, $unavailable) {
             <?php endforeach; ?>
         </div>
         <?php if ($count > 1) : ?>
+            <?php mitkin_looks_render_gallery_arrows(); ?>
             <div class="ml-card-photo-pagination" role="group" aria-label="Фотографии образа" hidden>
                 <?php for ($index = 0; $index < $count; $index++) : ?>
                     <button type="button" class="ml-card-photo-dot"

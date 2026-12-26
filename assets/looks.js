@@ -1,3 +1,12 @@
+const mitkinLooksEnableArrows = (gallery, onStep) => {
+    const arrows = gallery.querySelector('.ml-gallery-arrows');
+    if (!arrows) return;
+    arrows.querySelectorAll('button').forEach((button) => {
+        button.addEventListener('click', () => onStep(Number(button.dataset.direction)));
+    });
+    arrows.hidden = false;
+};
+
 const mitkinLooksEnableSwipe = (gallery, onSwipe, controls) => {
     let start;
     const finishSwipe = (point) => {
@@ -132,9 +141,11 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                 dot.addEventListener('click', () => showSlide(index));
             });
 
+            const step = (direction) => showSlide((current + direction + slides.length) % slides.length);
+            mitkinLooksEnableArrows(pagination.parentElement, step);
             const mobile = window.matchMedia('(max-width: 680px)');
             mitkinLooksEnableSwipe(card.querySelector('.ml-cover-image'), (direction) => {
-                if (mobile.matches) showSlide((current + direction + slides.length) % slides.length);
+                if (mobile.matches) step(direction);
             });
             pagination.hidden = false;
         }
@@ -163,9 +174,9 @@ document.querySelectorAll('.ml-looks').forEach((section) => {
                     showPhoto(Number(button.dataset.mlPhotoIndex));
                 });
             });
-            const cancelSwipe = mitkinLooksEnableSwipe(gallery, (direction) => {
-                showPhoto(current + direction);
-            }, controls);
+            const step = (direction) => showPhoto(current + direction);
+            mitkinLooksEnableArrows(gallery, step);
+            const cancelSwipe = mitkinLooksEnableSwipe(gallery, step, controls);
 
             const resetForDesktop = () => {
                 cancelSwipe();

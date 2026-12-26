@@ -305,12 +305,57 @@
         transform: none;
         pointer-events: auto;
     }
-    .ml-cover:has(.ml-cover-action) .ml-card-photo-pagination { transition: transform 180ms ease; }
-    .ml-cover:has(.ml-cover-action):is(:hover, :focus-within) .ml-card-photo-pagination {
-        transform: translateY(-59px);
-    }
     @media (prefers-reduced-motion: reduce) {
-        .ml-cover-action, .ml-cover:has(.ml-cover-action) .ml-card-photo-pagination { transition: none; }
+        .ml-cover-action { transition: none; }
+    }
+}
+.ml-gallery-arrows { display: none; }
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+    .ml-looks .ml-cover > .ml-card-photo-pagination:not([hidden]) { display: none !important; }
+    :is(.ml-cover, .ml-look-photo) > .ml-gallery-arrows:not([hidden]) {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+    :is(.ml-cover, .ml-look-photo) .ml-gallery-arrow {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #2228 !important;
+        color: #fff !important;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+    }
+    :is(.ml-cover, .ml-look-photo):is(:hover, :focus-within) .ml-gallery-arrow {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .ml-gallery-arrow::before, .ml-gallery-arrow::after { content: none !important; }
+    .ml-gallery-prev { left: 6px; }
+    .ml-gallery-next { right: 6px; }
+    .ml-gallery-arrow > span {
+        width: 9px;
+        height: 9px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(-45deg);
+    }
+    .ml-gallery-prev > span { transform: rotate(135deg); }
+    @media (prefers-reduced-motion: reduce) {
+        .ml-gallery-arrow { transition: none; }
     }
 }
 html:has(.ml-dialog[open]) { overflow: hidden; }
