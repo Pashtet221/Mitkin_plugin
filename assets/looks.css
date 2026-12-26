@@ -333,7 +333,8 @@
         padding: 0;
         border: 0;
         border-radius: 50%;
-        background: #2228 !important;
+        background: transparent !important;
+        box-shadow: none !important;
         color: #fff !important;
         opacity: 0;
         pointer-events: none;
